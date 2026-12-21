@@ -47,7 +47,7 @@ nav a:hover{color:var(--ink)}
 @media(max-width:600px){nav div{display:none}#dots{display:none}.mirador{height:20%;left:2%}}
 </style>
 <div id="stage" aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas>
-<nav><b>Cosmos</b><div><a href="#sistema">Sistema solar</a><a href="#historia">Historia</a><a href="#calendario">Calendario</a><a href="#galeria">Galería</a><a href="#cartas">Cartas</a></div></nav>
+<nav><b>Cosmos</b><div><a href="#sistema">Sistema solar</a><a href="#historia">Historia</a><a href="#nuestra-luna">La Luna</a><a href="#calendario">Calendario</a><a href="#galeria">Galería</a><a href="#cartas">Cartas</a></div></nav>
 <div id="dots"></div>
 <main>
 
@@ -115,7 +115,19 @@ nav a:hover{color:var(--ink)}
 #tex{background-size:auto 140%;filter:blur(6px) saturate(1.3)}
 #tex.on{opacity:.5}
 #sistema::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 40%,rgba(0,0,0,.6));pointer-events:none}
-.sol{position:absolute;left:-46vh;top:50%;width:62vh;height:62vh;translate:0 -50%;border-radius:50%;background:radial-gradient(circle at 60% 50%,#fff6d8,#ffb347 35%,#ff6a1a 62%,#7a1d05 80%);box-shadow:0 0 80px 30px rgba(255,140,40,.55),0 0 220px 80px rgba(255,90,20,.25);animation:pulse 6s ease-in-out infinite}
+#cometas{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.cometa{position:absolute;left:0;top:0;width:var(--len);height:18px;margin-top:-9px;pointer-events:auto;cursor:pointer;animation:vuela var(--t) linear infinite;animation-delay:var(--dl);opacity:0}
+.cometa i{position:absolute;inset:7px 9px 7px 0;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(160,200,255,.18) 40%,rgba(220,235,255,.75));filter:blur(1px)}
+.cometa i::before{content:"";position:absolute;inset:2px 0 2px 30%;background:linear-gradient(90deg,transparent,rgba(255,230,200,.35));filter:blur(2px)}
+.cometa b{position:absolute;right:2px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px rgba(190,220,255,.9),0 0 24px 10px rgba(140,180,255,.35)}
+.cometa em{position:absolute;right:-4px;top:20px;font:normal 12px Outfit;color:#cfe0ff;white-space:nowrap;opacity:0;transition:opacity .3s;transform:rotate(calc(var(--rot)*-1));transform-origin:right top}
+.cometa:hover,.cometa:focus-visible{animation-play-state:paused}
+.cometa:hover em,.cometa:focus-visible em{opacity:1}
+.cometa:hover b{box-shadow:0 0 14px 6px #fff,0 0 34px 14px rgba(140,180,255,.5)}
+@keyframes vuela{0%{transform:translate(var(--x1),var(--y1)) rotate(var(--rot));opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translate(var(--x2),var(--y2)) rotate(var(--rot));opacity:0}}
+.sol{transition:filter .5s}.sol:hover{filter:brightness(1.15) saturate(1.2)}
+.orb,.sis-h,.tip{pointer-events:none}.pl{pointer-events:auto}
+.sol{z-index:4;position:absolute;left:-46vh;top:50%;width:62vh;height:62vh;translate:0 -50%;border-radius:50%;background:radial-gradient(circle at 60% 50%,#fff6d8,#ffb347 35%,#ff6a1a 62%,#7a1d05 80%);box-shadow:0 0 80px 30px rgba(255,140,40,.55),0 0 220px 80px rgba(255,90,20,.25);animation:pulse 6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 100px 40px rgba(255,150,50,.65),0 0 260px 100px rgba(255,90,20,.3)}}
 .sis-h{position:relative;z-index:3;text-align:center;margin-bottom:10px}
 .sis-h h2{font-size:clamp(38px,6vw,72px)}
@@ -125,6 +137,12 @@ nav a:hover{color:var(--ink)}
 .pl{position:relative;display:grid;justify-items:center;gap:12px;background:none;border:0;padding:0;min-height:0;border-radius:0;color:var(--ink);text-decoration:none}
 .ball{border-radius:50%;background-size:auto 100%;background-repeat:repeat-x;animation:spin var(--sp,24s) linear infinite;box-shadow:inset -10px -6px 22px rgba(0,0,0,.85),inset 3px 2px 8px rgba(255,255,255,.25),0 0 0 1px rgba(255,255,255,.08);transition:transform .7s var(--ease),box-shadow .7s}
 .pl:hover .ball,.pl:focus-visible .ball,.pl.on .ball{--sp:6s;transform:scale(1.45);box-shadow:inset -10px -6px 22px rgba(0,0,0,.8),inset 3px 2px 8px rgba(255,255,255,.3),0 0 40px var(--glow)}
+.ball{position:relative}
+.orbs{position:absolute;left:50%;top:50%;width:0;height:0;transform:scaleY(.34) rotate(-8deg);pointer-events:none;z-index:1}
+.orbs i{position:absolute;left:0;top:0;width:0;height:0;animation:orbit var(--t) linear infinite;animation-delay:var(--dl)}
+.orbs i::after{content:"";position:absolute;width:var(--z);height:var(--z);left:var(--o);top:0;translate:-50% -50%;border-radius:50%;background:var(--mc);transform:scaleY(2.9);box-shadow:0 0 4px rgba(255,255,255,.35)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.pl:hover .orbs i,.pl.on .orbs i{animation-duration:calc(var(--t)/2.5)}
 @keyframes spin{from{background-position-x:0}to{background-position-x:calc(var(--d)*-2)}}
 .ring{position:absolute;left:50%;top:var(--rt);width:var(--rw);height:calc(var(--rw)*.28);translate:-50% -50%;rotate:-18deg;border-radius:50%;border:5px solid rgba(230,205,160,.75);box-shadow:0 0 0 3px rgba(150,130,100,.35);pointer-events:none;transition:transform .7s var(--ease)}
 .pl:hover .ring,.pl.on .ring{transform:scale(1.45)}
@@ -147,12 +165,13 @@ nav a:hover{color:var(--ink)}
 </style>
 <section id="sistema" data-n="2" data-label="Sistema solar">
   <div id="tex"></div>
-  <div class="sol" aria-hidden="true"></div>
+  <a class="sol" href="#planeta-sol" aria-label="Visitar el Sol"></a>
+  <div id="cometas" aria-label="Cometas"></div>
   <a class="orion" href="#constelaciones" aria-label="Abrir la guía de constelaciones">
     <svg viewBox="0 0 120 80" aria-hidden="true"><g class="bs"><circle cx="20" cy="58" r="3.2"/><circle cx="60" cy="40" r="3.6"/><circle cx="100" cy="22" r="3"/></g></svg>
     <span>El Cinturón de Orión · <b>Guía de constelaciones</b></span>
   </a>
-  <div class="sis-h"><p style="color:var(--rose);margin:0">Capa II · Nuestro vecindario</p><h2>El sistema solar</h2><p>Pasa el cursor por cada planeta y tócalo para visitarlo.</p></div>
+  <div class="sis-h"><p style="color:var(--rose);margin:0">Capa II · Nuestro vecindario</p><h2>El sistema solar</h2><p>Pasa el cursor por cada planeta y tócalo para visitarlo. Si cruza un cometa, atrápalo.</p></div>
   <div class="orb" id="orb"></div>
   <div class="tip"><small id="tipK">Ocho planetas y un enano</small><h3 id="tipN">Elige un mundo</h3><p id="tipT">Cada uno tiene sus colores, su ritmo y una historia que contar.</p></div>
 </section>
@@ -197,7 +216,7 @@ nav a:hover{color:var(--ink)}
     <article class="ch t-blur" data-n="3" data-label="El comienzo" data-l="0"><div class="card"><div class="ci" style="background-image:url(img/luz.webp)"></div><div class="ct"><small>Capa III · El comienzo</small><h2>Antes de todo, hubo luz</h2><p>Hace unos 13.800 millones de años, todo lo que existe cabía en un punto más pequeño que un átomo. Luego se expandió, se enfrió y dejó un eco que los telescopios aún escuchan: la radiación de fondo de microondas.</p><a class="go" href="#capa-4">SEGUIR LA LUZ</a></div></div></article>
     <article class="ch r t-iris" data-n="4" data-label="Nebulosas" data-l="1"><div class="card"><div class="ci" style="background-image:url(img/nebulosa-roja.webp)"></div><div class="ct"><small>Capa IV · Nebulosas</small><h2>Donde nacen las estrellas</h2><p>Nubes de gas y polvo de cientos de años luz se pliegan bajo su propio peso. En su interior, la presión enciende el hidrógeno y nace una estrella. El James Webb puede ver a través de ese polvo y mostrarnos esas cunas.</p><a class="go" href="#capa-5">VER DE QUÉ ESTAMOS HECHOS</a></div></div></article>
     <article class="ch t-slide" data-n="5" data-label="Polvo de estrellas" data-l="2"><div class="card"><div class="ci" style="background-image:url(img/tarantula.webp)"></div><div class="ct"><small>Capa V · Polvo de estrellas</small><h2>Estamos hechos de cielo</h2><p>El calcio de los huesos, el hierro de la sangre y el oxígeno que respiramos se forjaron dentro de estrellas que explotaron hace miles de millones de años.</p><span class="big">≈ 93 %</span><p>de la masa de un cuerpo humano son átomos que alguna vez estuvieron dentro de una estrella.</p><a class="go" href="#luna">MIRAR LA LUNA</a></div></div></article>
-    <article class="ch t-zoom" id="luna" data-n="6" data-label="La Luna" data-l="3"><div class="card"><div class="ci" style="background-image:url(img/via-dorada.webp)"><div id="moonBig"></div></div><div class="ct"><small>Capa VI · La Luna esta noche</small><h2 id="faseHoy">La Luna de hoy</h2><p id="faseTxt"></p><div class="stats"><div><b id="ilum"></b><span>iluminada</span></div><div><b id="edad"></b><span>días de su ciclo</span></div><div><b id="llena"></b><span>próxima luna llena</span></div></div><p style="margin-top:14px;font-size:15px">Desde el mirador la has visto pasar por todas sus etapas: cada 29,5 días vuelve a empezar, y aunque se aleja 3,8 cm al año, siempre regresa.</p><a class="go" href="#capa-7">CONTINUAR</a></div><div class="fases" id="fases"></div></div></article>
+    <article class="ch t-zoom" id="luna" data-n="6" data-label="La Luna" data-l="3"><div class="card"><div class="ci" style="background-image:url(img/via-dorada.webp)"><div id="moonBig"></div></div><div class="ct"><small>Capa VI · La Luna esta noche</small><h2 id="faseHoy">La Luna de hoy</h2><p id="faseTxt"></p><div class="stats"><div><b id="ilum"></b><span>iluminada</span></div><div><b id="edad"></b><span>días de su ciclo</span></div><div><b id="llena"></b><span>próxima luna llena</span></div></div><a class="alLuna" href="#nuestra-luna">Conocer más sobre la Luna →</a><p style="margin-top:14px;font-size:15px">Desde el mirador la has visto pasar por todas sus etapas: cada 29,5 días vuelve a empezar, y aunque se aleja 3,8 cm al año, siempre regresa.</p><a class="go" href="#capa-7">CONTINUAR</a></div><div class="fases" id="fases"></div></div></article>
     <article class="ch r t-wipe" data-n="7" data-label="Tú" data-l="4"><div class="card"><div class="ci" style="background-image:url(img/webb.webp)"></div><div class="ct"><small>Capa VII · Tú</small><h2>Y entre billones de galaxias</h2><p id="tuTexto">…en un planeta azul que gira alrededor de una estrella pequeña, alguien mira hacia arriba y se asombra. Esta página existe porque esa persona eres tú.</p><a class="go" href="#calendario">DESCUBRE TODOS LOS EVENTOS</a></div></div></article>
   </div>
 </section>
@@ -268,10 +287,63 @@ nav a:hover{color:var(--ink)}
   <div class="cgrid2" id="cgrid2"></div>
   <p style="font-size:13px;margin-top:30px">Desde Colombia, tan cerca del ecuador, se ven casi todas las constelaciones de los dos hemisferios: la Osa Mayor baja hacia el norte y la Cruz del Sur baja hacia el sur.</p></div>
 </div>
+<style>
+#nluna{position:fixed;inset:0;z-index:50;background:#02030a;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+#nluna.on{opacity:1;visibility:visible}
+.lhero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:30px;max-width:1200px;margin:0 auto;padding:80px 20px 40px}
+#lunaGrande{width:min(100%,520px);aspect-ratio:1;margin:auto;filter:drop-shadow(0 0 80px rgba(220,225,255,.28))}
+#lunaGrande img,#lunaGrande svg{width:100%;display:block;transition:opacity .9s}
+.lhero h2{font-size:clamp(56px,10vw,128px)}
+.lhero .k{color:var(--rose);margin:0}
+.lhero p.lead{font-size:19px;color:#dcdaee;max-width:520px}
+#lFase{color:var(--ice);font-size:15px;margin-top:14px}
+.lcur{max-width:1200px;margin:0 auto;padding:20px 20px 40px}
+.lcur h3{font-size:clamp(34px,5vw,54px);margin-bottom:24px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.lgrid div{border-top:1px solid var(--line);padding-top:14px}
+.lgrid b{display:block;font:500 clamp(30px,4vw,42px)/1.1 Cormorant,serif;color:#e9e6dc}
+.lgrid span{display:block;color:var(--rose);font-size:14px;margin:4px 0 6px}
+.lgrid p{margin:0;color:#c9c7dc;font-size:15px}
+.lfrases{max-width:900px;margin:0 auto;padding:60px 20px 100px;display:grid;gap:44px;text-align:center}
+.lfrases blockquote{margin:0;font:italic 500 clamp(26px,3.6vw,40px)/1.3 Cormorant,serif;color:#efeadb}
+.lfrases .ed{margin-top:12px}
+.lfrases textarea{width:100%;min-height:110px;font:16px Outfit;background:#0f1330;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px}
+.lfrases .sep{width:60px;height:1px;background:var(--rose);margin:0 auto;opacity:.6}
+.alLuna{display:inline-flex;margin-top:18px;color:var(--rose);font-size:15px;text-decoration:none;border-bottom:1px solid currentColor}
+@media(max-width:760px){.lhero{grid-template-columns:1fr;padding-top:70px}}
+</style>
+<div id="nluna" role="dialog" aria-modal="true" aria-labelledby="lTit">
+  <button class="pclose" id="lCerrar">← Volver</button>
+  <section class="lhero"><div id="lunaGrande"></div><div><p class="k">Nuestra compañera</p><h2 id="lTit">La Luna</h2>
+   <p class="lead">Es el único lugar fuera de la Tierra donde ha caminado un ser humano, y el primer astro que miramos de niños. Desde el mirador cambia cada noche, pero nunca deja de volver.</p><p id="lFase"></p></div></section>
+  <section class="lcur"><h3>Curiosidades</h3><div class="lgrid" id="lgrid"></div></section>
+  <section class="lfrases" id="lfrases"></section>
+</div>
+<style>
+#ncom{position:fixed;inset:0;z-index:50;background:#02030a;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+#ncom.on{opacity:1;visibility:visible}
+#cCanvas{position:absolute;top:0;left:0;width:100%;height:100svh;display:block}
+.chero{height:100svh;position:relative}
+.cbody{position:relative;max-width:1100px;margin:-46svh auto 0;padding:0 20px 90px;transition:opacity 1s,transform 1s var(--ease)}
+#ncom:not(.ready) .cbody{opacity:0;transform:translateY(30px)}
+.cbody .k{color:#9fc4ff;margin:0}
+.cbody h2{font-size:clamp(52px,9vw,120px);color:#e8f0ff}
+.cbody .lead{font-size:20px;max-width:680px;color:#dfe6f5}
+.cbody .facts b{color:#9fc4ff}
+.ccur{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px;max-width:760px}
+.ccur li{border-left:2px solid #9fc4ff;padding-left:14px;color:#d4d8e8}
+</style>
+<div id="ncom" role="dialog" aria-modal="true" aria-labelledby="cNom">
+  <button class="pclose" id="comCerrar">← Volver al sistema solar</button>
+  <div class="chero"><canvas id="cCanvas"></canvas></div>
+  <div class="cbody"><p class="k" id="cK"></p><h2 id="cNom"></h2><p class="lead" id="cLead"></p><div class="facts" id="cFacts"></div>
+   <h3 style="font-size:34px;margin-top:20px">Curiosidades</h3><ul class="ccur" id="cCur"></ul>
+   <div class="pnav"><button id="cPrev"></button><button id="cNext"></button></div></div>
+</div>
 <div id="planeta" role="dialog" aria-modal="true" aria-labelledby="pNom">
   <button class="pclose" id="pCerrar">← Volver al sistema solar</button>
   <canvas id="pCanvas"></canvas><div class="ph"></div>
-  <div class="pbody"><p class="k" id="pK"></p><h2 id="pNom"></h2><p class="lead" id="pLead"></p><div class="facts" id="pFacts"></div><p id="pMas" style="color:#d4d3e6;max-width:720px"></p>
+  <div class="pbody"><p class="k" id="pK"></p><h2 id="pNom"></h2><p class="lead" id="pLead"></p><div class="facts" id="pFacts"></div><p id="pMas" style="color:#d4d3e6;max-width:720px"></p><p id="pLunas" style="color:var(--pc,var(--rose));font-size:15px;max-width:720px"></p>
   <figure class="verso"><blockquote id="pVerso"></blockquote>
   <div id="pEdit" hidden><button id="pEdBtn">Editar frase</button><div id="pEdBox" hidden><textarea id="pEdTxt" maxlength="600" aria-label="Frase del planeta"></textarea><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="pri" id="pEdOk">Guardar frase</button><button id="pEdNo">Cancelar</button></div><p class="msg" id="pEdMsg"></p></div></div></figure>
   <div class="pnav"><button id="pPrev"></button><button id="pNext"></button></div></div>
@@ -511,6 +583,7 @@ requestAnimationFrame(tick);
 
 /* ---------- Sistema solar ---------- */
 const P=[
+ {id:'sol',n:'El Sol',sol:1,s:0,c:'#ffb347',k:'Nuestra estrella',t:'Todo en el sistema solar gira a su alrededor: guarda el 99,8 % de toda su masa.',f:[['150 M km','de la Tierra'],['8 min 20 s','tarda su luz en llegar'],['5.500 °C','en la superficie'],['109','Tierras de diámetro']],m:'En su núcleo, a unos 15 millones de grados, cada segundo convierte millones de toneladas de hidrógeno en helio, y esa energía es la luz que nos calienta. Tiene unos 4.600 millones de años y apenas va por la mitad de su vida.'},
  {id:'mercurio',n:'Mercurio',s:22,c:'#b9b4ad',k:'El más cercano al Sol',t:'Un año dura apenas 88 días, pero un día solar dura 176.',f:[['58 M km','del Sol'],['88 días','un año'],['430 °C','de día'],['0','lunas']],m:'De noche cae a unos −180 °C: no tiene atmósfera que guarde el calor. Su superficie llena de cráteres se parece a la de nuestra Luna.'},
  {id:'venus',n:'Venus',s:34,c:'#e8d6a8',k:'El lucero del alba',t:'Gira al revés y su día es más largo que su año.',f:[['108 M km','del Sol'],['225 días','un año'],['465 °C','en la superficie'],['0','lunas']],m:'Es el planeta más caliente por su atmósfera densa de dióxido de carbono. Es lo más brillante del cielo después del Sol y la Luna: por eso lo llaman lucero.'},
  {id:'tierra',n:'La Tierra',s:36,c:'#7fb2e5',k:'Nuestro hogar',t:'El único lugar conocido donde alguien mira al cielo y se pregunta.',f:[['150 M km','del Sol'],['365,25 días','un año'],['71 %','cubierta de agua'],['1','luna']],m:'Su campo magnético nos protege del viento solar y dibuja auroras en los polos. Visto desde lejos, es un punto azul pálido.'},
@@ -520,10 +593,19 @@ const P=[
  {id:'urano',n:'Urano',s:48,c:'#a9e3ea',k:'El que rueda de lado',t:'Su eje está inclinado unos 98°: gira acostado.',f:[['2.870 M km','del Sol'],['84 años','un año'],['−224 °C','mínima registrada'],['25+','lunas']],m:'Sus polos pasan 42 años de luz y 42 de oscuridad. Su color viene del metano de su atmósfera.'},
  {id:'neptuno',n:'Neptuno',s:46,c:'#5b7fe8',k:'El más lejano',t:'Tiene los vientos más rápidos: más de 2.000 km/h.',f:[['4.500 M km','del Sol'],['165 años','un año'],['16','lunas'],['1846','descubierto']],m:'Fue el primer planeta encontrado con matemáticas antes que con un telescopio. Su luna Tritón gira en sentido contrario.'},
  {id:'pluton',n:'Plutón',s:16,c:'#e0c4a0',k:'Planeta enano',t:'Tiene un corazón de hielo en su superficie.',f:[['5.900 M km','del Sol'],['248 años','un año'],['5','lunas'],['2006','planeta enano']],m:'La sonda New Horizons lo visitó en 2015 y encontró una enorme región helada con forma de corazón: Tombaugh Regio.',img:'pluton.webp'}];
-const VERSOS={"mercurio": {"q": "Hermes, de muchos recursos, de astucia sutil, mensajero que nació al amanecer y al mediodía ya tocaba la lira.", "a": "Himno homérico a Hermes (s. VI a. C.)", "y": "Así como Hermes, tu mente va más rápido que el mundo. Antes que tu belleza, fue tu inteligencia la que empezó a distorsionar mi realidad."}, "venus": {"q": "Héspero, tú traes de vuelta todo lo que dispersó la brillante Aurora.", "a": "Safo, fragmento 104 (s. VI a. C.)", "y": "Así como en la noche admiras las estrellas más resplandecientes, yo me jacto de poder admirarte, una estrella que ninguna logra igualar."}, "tierra": {"q": "Cantaré a la Tierra, madre de todos, de firmes cimientos, la más antigua.", "a": "Himno homérico a Gea", "y": "De todo el universo, este es el único lugar donde existen tus ojos color miel. Solo por eso, este planeta ya vale la pena."}, "marte": {"q": "Marte, vencido por la eterna herida del amor, se recuesta en el regazo de Venus y alimenta de amor sus ojos ávidos mirándola.", "a": "Lucrecio, De rerum natura I (s. I a. C.)", "y": "Hasta el dios de la guerra se rindió ante una mirada. Y ahora creo que encontré esa mirada que me desarma de un solo vistazo, disolviendo el universo ante tus ojos."}, "jupiter": {"q": "Comencemos por Zeus: de él están llenos todos los caminos, todas las plazas de los hombres, el mar y los puertos.", "a": "Arato, Fenómenos (s. III a. C.)", "y": "Júpiter desvía cometas con su gravedad, cambiando su destino. Tú, mi Júpiter, cambias mi trayectoria con esos crespos que me atraen con una fuerza de gravedad de la cual no quiero escapar."}, "saturno": {"q": "Sé que soy mortal, criatura de un día; pero cuando sigo las espirales de los astros, ya no toco la tierra con los pies.", "a": "Claudio Ptolomeo, Antología Palatina IX 577 (s. II)", "y": "Saturno presume sus anillos, hermosos aunque peligrosos. Pero tú, sin necesidad de adornos, provocas la misma ilusión con tu silueta tan sinuosa que mi mente se pierde en pensamientos poco éticos."}, "urano": {"q": "Miras las estrellas, Estrella mía. ¡Ojalá yo fuera el cielo, para mirarte con muchos ojos!", "a": "Atribuido a Platón, Antología Palatina VII 669", "y": "Urano era el cielo mismo para los griegos. Si yo pudiera serlo, también te miraría como a mi cielo."}, "neptuno": {"q": "Salve, Poseidón, que ciñes la tierra, el de oscura cabellera.", "a": "Himno homérico a Poseidón", "y": "Tus crespos tienen el vaivén de las olas de Neptuno: me arrastran mar adentro y, sinceramente, no tengo ninguna intención de volver a la orilla."}, "pluton": {"q": "A la naturaleza le gusta ocultarse.", "a": "Heráclito, fragmento 123 (s. V a. C.)", "y": "Plutón no se revela de golpe; solo se deja conocer por quien tiene la paciencia de llegar tan lejos. Y yo, sin prisa, disfruto de conocer mientras revelo tu historia en esta roca llamada planeta."}};
+const LUNAS={
+ tierra:[{n:'Luna',r:.27,d:2.3,c:'#cfcac0',tx:'luna',v:.5}],
+ marte:[{n:'Fobos',r:.12,d:1.7,c:'#8a7d70',v:1.6},{n:'Deimos',r:.09,d:2.4,c:'#a39684',v:.9}],
+ jupiter:[{n:'Ío',r:.09,d:1.6,c:'#e6c65a',v:1.5},{n:'Europa',r:.08,d:1.95,c:'#ddd3bf',v:1.1},{n:'Ganímedes',r:.12,d:2.45,c:'#9a9183',v:.75},{n:'Calisto',r:.11,d:2.95,c:'#5f5850',v:.5}],
+ saturno:[{n:'Titán',r:.16,d:3.1,c:'#d9a55a',v:.45},{n:'Rea',r:.07,d:2.6,c:'#cfcfcf',v:.8}],
+ urano:[{n:'Titania',r:.1,d:1.9,c:'#b9ada0',v:.9},{n:'Oberón',r:.1,d:2.45,c:'#9a8f86',v:.6}],
+ neptuno:[{n:'Tritón',r:.14,d:2.2,c:'#e6dccf',v:-.8}],
+ pluton:[{n:'Caronte',r:.5,d:2.3,c:'#9b9188',v:.6}]};
+const VERSOS={"sol":{"y":"El Sol es el centro alrededor del cual todo gira. Desde que llegaste, mi mundo empezó a orbitar a tu alrededor, y no conozco una luz más cálida que la tuya."},"mercurio": {"q": "Hermes, de muchos recursos, de astucia sutil, mensajero que nació al amanecer y al mediodía ya tocaba la lira.", "a": "Himno homérico a Hermes (s. VI a. C.)", "y": "Así como Hermes, tu mente va más rápido que el mundo. Antes que tu belleza, fue tu inteligencia la que empezó a distorsionar mi realidad."}, "venus": {"q": "Héspero, tú traes de vuelta todo lo que dispersó la brillante Aurora.", "a": "Safo, fragmento 104 (s. VI a. C.)", "y": "Así como en la noche admiras las estrellas más resplandecientes, yo me jacto de poder admirarte, una estrella que ninguna logra igualar."}, "tierra": {"q": "Cantaré a la Tierra, madre de todos, de firmes cimientos, la más antigua.", "a": "Himno homérico a Gea", "y": "De todo el universo, este es el único lugar donde existen tus ojos color miel. Solo por eso, este planeta ya vale la pena."}, "marte": {"q": "Marte, vencido por la eterna herida del amor, se recuesta en el regazo de Venus y alimenta de amor sus ojos ávidos mirándola.", "a": "Lucrecio, De rerum natura I (s. I a. C.)", "y": "Hasta el dios de la guerra se rindió ante una mirada. Y ahora creo que encontré esa mirada que me desarma de un solo vistazo, disolviendo el universo ante tus ojos."}, "jupiter": {"q": "Comencemos por Zeus: de él están llenos todos los caminos, todas las plazas de los hombres, el mar y los puertos.", "a": "Arato, Fenómenos (s. III a. C.)", "y": "Júpiter desvía cometas con su gravedad, cambiando su destino. Tú, mi Júpiter, cambias mi trayectoria con esos crespos que me atraen con una fuerza de gravedad de la cual no quiero escapar."}, "saturno": {"q": "Sé que soy mortal, criatura de un día; pero cuando sigo las espirales de los astros, ya no toco la tierra con los pies.", "a": "Claudio Ptolomeo, Antología Palatina IX 577 (s. II)", "y": "Saturno presume sus anillos, hermosos aunque peligrosos. Pero tú, sin necesidad de adornos, provocas la misma ilusión con tu silueta tan sinuosa que mi mente se pierde en pensamientos poco éticos."}, "urano": {"q": "Miras las estrellas, Estrella mía. ¡Ojalá yo fuera el cielo, para mirarte con muchos ojos!", "a": "Atribuido a Platón, Antología Palatina VII 669", "y": "Urano era el cielo mismo para los griegos. Si yo pudiera serlo, también te miraría como a mi cielo."}, "neptuno": {"q": "Salve, Poseidón, que ciñes la tierra, el de oscura cabellera.", "a": "Himno homérico a Poseidón", "y": "Tus crespos tienen el vaivén de las olas de Neptuno: me arrastran mar adentro y, sinceramente, no tengo ninguna intención de volver a la orilla."}, "pluton": {"q": "A la naturaleza le gusta ocultarse.", "a": "Heráclito, fragmento 123 (s. V a. C.)", "y": "Plutón no se revela de golpe; solo se deja conocer por quien tiene la paciencia de llegar tan lejos. Y yo, sin prisa, disfruto de conocer mientras revelo tu historia en esta roca llamada planeta."}};
 const texOf=p=>`img/tx/${p.id}.jpg`;
 const ball=(p,sz)=>`<i class="ball" style="width:${sz}px;height:${sz}px;--d:${sz}px;background-image:url('${texOf(p)}');--glow:${p.c};--sp:${18+Math.random()*14|0}s"></i>`;
-$('orb').innerHTML=P.map(p=>`<a class="pl" href="#planeta-${p.id}" data-id="${p.id}" style="--glow:${p.c};--rt:${p.s*1.5/2}px;--rw:${p.s*1.5*2.4}px">${ball(p,p.s*1.5)}${p.ring?'<b class="ring"></b>':''}<span>${p.n}</span></a>`).join('');
+const orbsHTML=(p,sz)=>{const L=LUNAS[p.id];if(!L)return '';return `<span class="orbs" style="--c:${sz/2}px">${L.map((m,i)=>`<i style="--o:${Math.max(sz/2+6,sz/2*m.d*.62)}px;--z:${Math.max(2.5,Math.min(7,sz*m.r*.35))}px;--mc:${m.c};--t:${(9/Math.abs(m.v)).toFixed(1)}s;--dl:-${i*1.7}s;${m.v<0?'animation-direction:reverse;':''}"></i>`).join('')}</span>`};
+$('orb').innerHTML=P.filter(p=>!p.sol).map(p=>`<a class="pl" href="#planeta-${p.id}" data-id="${p.id}" style="--glow:${p.c};--rt:${p.s*1.5/2}px;--rw:${p.s*1.5*2.4}px">${ball(p,p.s*1.5).replace('</i>',orbsHTML(p,p.s*1.5)+'</i>')}${p.ring?'<b class="ring"></b>':''}<span>${p.n}</span></a>`).join('');
 function hover(p){$('orb').querySelectorAll('.pl').forEach(a=>a.classList.toggle('on',a.dataset.id===p?.id));
  const tx=$('tex');if(!p){tx.classList.remove('on');return}
  tx.style.backgroundImage=`url('${texOf(p)}')`;tx.classList.add('on');
@@ -539,6 +621,7 @@ $('pEdNo').onclick=()=>{$('pEdBox').hidden=true;$('pEdBtn').hidden=false;$('pEdM
 $('pEdOk').onclick=async()=>{const t=$('pEdTxt').value.trim(),m=$('pEdMsg');if(!t||!API.on)return;m.textContent='Guardando…';
  try{await API.post({action:'setFrase',planeta:actualId,texto:t});FRASES[actualId]=t;$('pVerso').textContent=t;$('pEdBox').hidden=true;$('pEdBtn').hidden=false;m.textContent=''}
  catch(e){m.textContent='No se pudo guardar: '+(e.message||'inténtalo de nuevo')}};
+document.querySelector('.sol').addEventListener('click',()=>{const rc=document.querySelector('.sol').getBoundingClientRect(),vis=Math.max(0,rc.right);origin={x:vis/2,y:rc.top+rc.height/2,r:Math.max(40,vis/2)}});
 $('orb').addEventListener('click',e=>{const a=e.target.closest('.pl');if(!a)return;const rc=a.querySelector('.ball').getBoundingClientRect();origin={x:rc.left+rc.width/2,y:rc.top+rc.height/2,r:rc.width/2/1.45}});
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function three(){
@@ -556,14 +639,27 @@ function three(){
  grp.rotation.z=.12;
  const size=()=>{rd.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
  const cache={};
- G={T,rd,sc,cam,grp,sph,ring,lo,cache,setTex(id){let t=cache[id];if(!t){t=cache[id]=lo.load(`img/tx/${id}.jpg`);t.encoding=T.sRGBEncoding;t.anisotropy=rd.capabilities.getMaxAnisotropy()}sph.material.map=t;sph.material.needsUpdate=true}};
+ const lunasG=new T.Group();lunasG.rotation.x=.38;grp.add(lunasG);let lunasM=[];
+ const ponerLunas=id=>{lunasM.forEach(m=>{lunasG.remove(m.mesh);m.mesh.geometry.dispose()});lunasM=[];
+  (LUNAS[id]||[]).forEach((m,i)=>{let mat;if(m.tx){const t=cache['l_'+m.tx]||(cache['l_'+m.tx]=lo.load(`img/tx/${m.tx}.jpg`));t.encoding=T.sRGBEncoding;mat=new T.MeshStandardMaterial({map:t,roughness:1})}else mat=new T.MeshStandardMaterial({color:m.c,roughness:1});
+   const mesh=new T.Mesh(new T.SphereGeometry(m.r*.6,32,32),mat);lunasG.add(mesh);lunasM.push({mesh,d:1.3+(m.d-1.6)*.38,v:m.v,a:i*1.9})})};
+ const moverLunas=dt=>lunasM.forEach(m=>{m.a+=dt*m.v*.6;m.mesh.position.set(Math.cos(m.a)*m.d,0,Math.sin(m.a)*m.d);m.mesh.rotation.y+=dt*.3});
+ const solCv=document.createElement('canvas');solCv.width=1024;solCv.height=512;{const c=solCv.getContext('2d');c.fillStyle='#ff8a1c';c.fillRect(0,0,1024,512);
+  for(let i=0;i<32000;i++){const x=Math.random()*1024,y=Math.random()*512,rr=1+Math.random()*3.5,l=Math.random();c.fillStyle=l<.5?`rgba(255,${190+Math.random()*65|0},${80+Math.random()*60|0},${.2+Math.random()*.3})`:`rgba(190,50,0,${.15+Math.random()*.3})`;c.beginPath();c.arc(x,y,rr,0,7);c.fill()}
+  for(let i=0;i<14;i++){const x=Math.random()*1024,y=160+Math.random()*190;c.fillStyle='rgba(80,15,0,.55)';c.beginPath();c.arc(x,y,3+Math.random()*6,0,7);c.fill()}const tmp=document.createElement('canvas');tmp.width=1024;tmp.height=512;const tc=tmp.getContext('2d');tc.filter='blur(1.3px)';tc.drawImage(solCv,0,0);c.drawImage(tmp,0,0)}
+ const solTex=new T.CanvasTexture(solCv);solTex.encoding=T.sRGBEncoding;
+ const solMat=new T.MeshBasicMaterial({map:solTex}),normMat=sph.material;
+ const gc=document.createElement('canvas');gc.width=gc.height=256;{const c=gc.getContext('2d'),g=c.createRadialGradient(128,128,40,128,128,128);g.addColorStop(0,'rgba(255,190,90,.9)');g.addColorStop(.45,'rgba(255,120,30,.35)');g.addColorStop(1,'rgba(255,80,0,0)');c.fillStyle=g;c.fillRect(0,0,256,256)}
+ const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(gc),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));halo.scale.set(3.4,3.4,1);halo.visible=false;grp.add(halo);
+ const modoSol=on=>{sph.material=on?solMat:normMat;halo.visible=on};
+ G={T,rd,sc,cam,grp,sph,ring,lo,cache,ponerLunas,moverLunas,modoSol,setTex(id){let t=cache[id];if(!t){t=cache[id]=lo.load(`img/tx/${id}.jpg`);t.encoding=T.sRGBEncoding;t.anisotropy=rd.capabilities.getMaxAnisotropy()}sph.material.map=t;sph.material.needsUpdate=true}};
  return G;
 }
-function endPos(p){const W=innerWidth,H=innerHeight,m=W<760,k=p.ring?.5:1;return m?{x:W*.5,y:H*.32,r:W*.38*k}:{x:W*.68,y:H*.45,r:Math.min(W*.27,H*.4)*k}}
+function endPos(p){const W=innerWidth,H=innerHeight,m=W<760,k=p.ring?.5:p.sol?.8:1;return m?{x:W*.5,y:H*.32,r:W*.38*k}:{x:W*.68,y:H*.45,r:Math.min(W*.27,H*.4)*k}}
 function fly(p,from){
  const g=three(),pg=$('planeta');cancelAnimationFrame(anim);
  if(!g){pg.classList.add('ready');return}
- g.setTex(p.id);g.ring.visible=!!p.ring;
+ if(p.sol)g.modoSol(true);else{g.modoSol(false);g.setTex(p.id)}g.ring.visible=!!p.ring;g.ponerLunas(p.id);
  const to=endPos(p),dur=reduce?1:1900,t0=performance.now();let spin=0,last=t0;
  const f0=from||{x:to.x,y:to.y,r:to.r*.15};
  const step=now=>{
@@ -571,7 +667,7 @@ function fly(p,from){
   spin+=dt*(.15+5*Math.sin(Math.PI*Math.min(1,t))*(t<1?1:0));
   const H=innerHeight,k=2*Math.tan(15*Math.PI/180)*10/H,W=innerWidth,tt=endPos(p);
   const x=f0.x+(tt.x-f0.x)*e,y=f0.y+(tt.y-f0.y)*e,r=f0.r+(tt.r-f0.r)*e;
-  g.grp.position.set((x-W/2)*k,-(y-H/2)*k,0);g.grp.scale.setScalar(r*k);g.sph.rotation.y=spin;
+  g.grp.position.set((x-W/2)*k,-(y-H/2)*k,0);g.grp.scale.setScalar(r*k);g.sph.rotation.y=spin;g.moverLunas(dt*(1+3*(1-e)));
   g.rd.render(g.sc,g.cam);
   if(t>.62)pg.classList.add('ready');
   if(pg.classList.contains('on'))anim=requestAnimationFrame(step);
@@ -579,6 +675,11 @@ function fly(p,from){
  anim=requestAnimationFrame(step);
 }
 function route(){
+ const ncm=$('ncom'),mc=location.hash.match(/^#cometa-([a-z]+)$/),ci=mc?COM.findIndex(c=>c.id===mc[1]):-1;
+ if(ci>=0){['planeta','conste','nluna'].forEach(i=>$(i).classList.remove('on','ready','bgin'));cancelAnimationFrame(anim);if(!ncm.classList.contains('on'))back=scrollY;document.body.style.overflow='hidden';document.body.classList.add('pv');abrirCometa(ci);return}
+ if(ncm.classList.contains('on')){ncm.classList.remove('on','ready');cancelAnimationFrame(comAnim);document.body.style.overflow='';document.body.classList.remove('pv');scrollTo(0,back)}
+ const nl=$('nluna');if(location.hash==='#nuestra-luna'){['planeta','conste'].forEach(i=>$(i).classList.remove('on','ready','bgin'));cancelAnimationFrame(anim);if(!nl.classList.contains('on')){back=scrollY;nl.scrollTop=0;nl.classList.add('on');document.body.style.overflow='hidden';document.body.classList.add('pv');abrirLuna();$('lCerrar').focus({preventScroll:true})}return}
+ if(nl.classList.contains('on')){nl.classList.remove('on');document.body.style.overflow='';document.body.classList.remove('pv');scrollTo(0,back)}
  const cg=$('conste');if(location.hash==='#constelaciones'){if(!cg.classList.contains('on'))back=scrollY;cg.scrollTop=0;cg.classList.add('on');document.body.style.overflow='hidden';document.body.classList.add('pv');$('cCerrar').focus({preventScroll:true});return}
  if(cg.classList.contains('on')){cg.classList.remove('on');document.body.style.overflow='';document.body.classList.remove('pv');scrollTo(0,back)}
  const m=location.hash.match(/^#planeta-([a-z]+)$/),pg=$('planeta');
@@ -586,7 +687,7 @@ function route(){
  if(i<0){if(pg.classList.contains('on')){pg.classList.remove('on','ready','bgin');cancelAnimationFrame(anim);document.body.style.overflow='';document.body.classList.remove('pv');scrollTo(0,back)}return}
  const first=!pg.classList.contains('on');if(first)back=scrollY;
  const p=P[i];pg.style.setProperty('--pc',p.c);
- $('pK').textContent=p.k;$('pNom').textContent=p.n;$('pNom').style.color=p.c;$('pLead').textContent=p.t;$('pMas').textContent=p.m;const vv=VERSOS[p.id];$('pVerso').textContent=FRASES[p.id]||vv.y;actualId=p.id;$('pEdBox').hidden=true;$('pEdBtn').hidden=false;
+ $('pK').textContent=p.k;$('pNom').textContent=p.n;$('pNom').style.color=p.c;$('pLead').textContent=p.t;$('pMas').textContent=p.m;$('pLunas').textContent=LUNAS[p.id]?'En la animación giran: '+LUNAS[p.id].map(m=>m.n).join(', ')+'.':'';const vv=VERSOS[p.id];$('pVerso').textContent=FRASES[p.id]||vv.y;actualId=p.id;$('pEdBox').hidden=true;$('pEdBtn').hidden=false;
  $('pFacts').innerHTML=p.f.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
  const a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length];
  $('pPrev').textContent='← '+a.n;$('pPrev').onclick=()=>{origin=null;location.hash='planeta-'+a.id};
@@ -596,9 +697,9 @@ function route(){
  fly(p,first?origin:null);origin=null;$('pCerrar').focus({preventScroll:true});
 }
 $('pCerrar').onclick=()=>{location.hash='sistema'};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&($('planeta').classList.contains('on')||$('conste').classList.contains('on')))location.hash='sistema'});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ncom').classList.contains('on'))location.hash='sistema';else if(e.key==='Escape'&&$('nluna').classList.contains('on'))$('lCerrar').click();else if(e.key==='Escape'&&($('planeta').classList.contains('on')||$('conste').classList.contains('on')))location.hash='sistema'});
 addEventListener('hashchange',route);
-if(location.hash.startsWith('#planeta-')||location.hash==='#constelaciones')addEventListener('load',route);
+if(location.hash.startsWith('#planeta-')||location.hash==='#constelaciones'||location.hash==='#nuestra-luna'||location.hash.startsWith('#cometa-'))addEventListener('load',route);
 
 /* ---------- Guía de constelaciones ---------- */
 const CON=[
@@ -629,6 +730,95 @@ pintaVistas();
 $('cgrid2').addEventListener('click',async e=>{const b=e.target.closest('.vista');if(!b)return;const id=b.closest('.cst').dataset.id;vistas[id]=!vistas[id];pintaVistas();
  try{localStorage.setItem('vistas',JSON.stringify(vistas))}catch(e){}
 });
+
+/* ---------- Página especial de la Luna ---------- */
+const CURIOS=[['384.400 km','de distancia media','La luz que refleja tarda poco más de un segundo en llegar a tus ojos.'],
+ ['3,8 cm','se aleja cada año','Hace millones de años se veía mucho más grande en el cielo.'],
+ ['Una sola cara','siempre nos mira igual','Gira sobre sí misma al mismo ritmo con que nos rodea; su otra cara solo la han visto naves y astronautas.'],
+ ['1/6','de la gravedad de la Tierra','Allí pesarías seis veces menos y podrías saltar seis veces más alto.'],
+ ['12 personas','han caminado sobre ella','Todas en las misiones Apolo, entre 1969 y 1972.'],
+ ['Millones de años','durarán sus huellas','No hay viento ni lluvia que borre las pisadas de los astronautas.'],
+ ['4.500 millones','de años de edad','La teoría más aceptada dice que nació de un choque gigante entre la Tierra joven y otro planeta.'],
+ ['Las mareas','son su abrazo','Su gravedad levanta los océanos dos veces al día.'],
+ ['Luz cenicienta','la Tierra la ilumina','En las noches de luna creciente, la parte oscura brilla un poco: es luz del sol reflejada por la Tierra.'],
+ ['Una ilusión','más grande en el horizonte','Al salir parece enorme, pero mide lo mismo: es un truco de nuestro cerebro.']];
+$('lgrid').innerHTML=CURIOS.map(([b,s,p])=>`<div><b>${b}</b><span>${s}</span><p>${p}</p></div>`).join('');
+const FRASES_LUNA={luna1:'Desde el mirador te he visto mirarla como si fuera la primera vez, y entendí que yo te miro a ti igual.',luna2:'La Luna cambia de forma cada noche y aun así nunca deja de ser hermosa. Tú también.'};
+let esAdminL=false;
+function pintaFrasesLuna(){
+ $('lfrases').innerHTML=['luna1','luna2'].map((k,i)=>`${i?'<div class="sep"></div>':''}<figure style="margin:0"><blockquote id="q_${k}"></blockquote>${esAdminL?`<div class="ed"><button data-ed="${k}">Editar frase</button><div hidden id="b_${k}"><textarea id="t_${k}" maxlength="600" aria-label="Frase de la Luna ${i+1}"></textarea><div class="row" style="justify-content:center;margin-top:10px"><button class="pri" data-ok="${k}">Guardar frase</button><button data-no="${k}">Cancelar</button></div><p class="msg" id="m_${k}"></p></div></div>`:''}</figure>`).join('');
+ ['luna1','luna2'].forEach(k=>$('q_'+k).textContent=FRASES[k]||FRASES_LUNA[k]);
+}
+async function guardarFrase(k,t){await API.post({action:'setFrase',planeta:k,texto:t});FRASES[k]=t}
+$('lfrases').addEventListener('click',async e=>{const t=e.target;
+ if(t.dataset.ed){const k=t.dataset.ed;$('t_'+k).value=$('q_'+k).textContent;$('b_'+k).hidden=false;t.hidden=true;$('t_'+k).focus()}
+ if(t.dataset.no){pintaFrasesLuna()}
+ if(t.dataset.ok){const k=t.dataset.ok,v=$('t_'+k).value.trim();if(!v)return;$('m_'+k).textContent='Guardando…';
+  try{await guardarFrase(k,v);pintaFrasesLuna()}catch(err){$('m_'+k).textContent='No se pudo guardar: '+(err.message||'inténtalo de nuevo')}}});
+let lunaAnim=null;
+function abrirLuna(){
+ const pnow=phaseAt(new Date());$('lFase').textContent=`Esta noche: ${nameOf(pnow).toLowerCase()}, ${Math.round((1-Math.cos(2*Math.PI*pnow))/2*100)} % iluminada.`;
+ esAdminL=!$('pEdit').hidden;pintaFrasesLuna();
+ let q=0;const lg=$('lunaGrande');lg.innerHTML=moonHTML(pnow,520);hydrateMoons(lg);
+ clearInterval(lunaAnim);lunaAnim=setInterval(()=>{if(!$('nluna').classList.contains('on')){clearInterval(lunaAnim);return}q=(q+1)%17;const ph=q===16?pnow:q/16,u=moonURL(ph);if(u){const im=lg.querySelector('img');if(im)im.src=u}},reduce?60000:900);
+}
+$('lCerrar').onclick=()=>{history.length>1?history.back():(location.hash='luna')};
+
+/* ---------- Cometas ---------- */
+const COM=[
+ {id:'halley',n:'Cometa Halley',k:'El más famoso de todos',t:'Vuelve cada 76 años: es el único cometa brillante que una persona puede ver dos veces en su vida.',f:[['~76 años','tarda en volver'],['1986','su última visita'],['2061','su próximo regreso'],['15 km','de largo mide su núcleo']],
+  c:['Edmond Halley calculó que era el mismo cometa visto en 1531, 1607 y 1682, y predijo que volvería en 1758. Volvió, aunque él ya no vivió para verlo.','Aparece bordado en el Tapiz de Bayeux, que narra la conquista de Inglaterra en 1066.','Mark Twain nació en 1835 con su paso y dijo que se iría con él. Murió en 1910, un día después de que el cometa volviera a estar en su punto más cercano al Sol.','Los restos que deja en su órbita producen dos lluvias de estrellas: las Eta Acuáridas en mayo y las Oriónidas en octubre. Las puedes ver en el calendario.']},
+ {id:'halebopp',n:'Hale-Bopp',k:'El gran cometa de 1997',t:'Se pudo ver a simple vista durante unos 18 meses: un récord que ningún otro cometa ha igualado.',f:[['1995','año de su descubrimiento'],['~60 km','de núcleo'],['18 meses','visible sin telescopio'],['~2.400 años','para volver']],
+  c:['Lo descubrieron la misma noche dos astrónomos aficionados en lugares distintos de Estados Unidos: Alan Hale y Thomas Bopp.','Su núcleo es mucho más grande que el de casi todos los cometas conocidos.','Mostraba dos colas a la vez: una de polvo, blanca y curva, y otra de gas, azul y recta.']},
+ {id:'hyakutake',n:'Hyakutake',k:'El cometa que pasó rozando',t:'En 1996 pasó tan cerca de la Tierra que su cola cruzaba medio cielo.',f:[['1996','su gran paso'],['15 millones de km','de distancia a la Tierra'],['~570 M km','de cola medida'],['~70.000 años','para volver']],
+  c:['Lo descubrió Yuji Hyakutake, un astrónomo aficionado japonés, apenas dos meses antes de su paso más cercano.','La sonda Ulysses atravesó su cola por casualidad, lejísimos del núcleo: así se midió la cola de cometa más larga conocida.','Fue el primer cometa del que se detectaron rayos X.']},
+ {id:'neowise',n:'NEOWISE',k:'El cometa de 2020',t:'Apareció en los cielos del verano de 2020 y se vio a simple vista en todo el hemisferio norte.',f:[['2020','año de su paso'],['~5 km','de núcleo'],['~6.800 años','para volver'],['C/2020 F3','su nombre oficial']],
+  c:['Lo descubrió un telescopio espacial de la NASA llamado NEOWISE, que busca objetos cercanos a la Tierra.','Fue el cometa más brillante visto desde el hemisferio norte desde Hale-Bopp, en 1997.','Se veía mejor al amanecer y al anochecer, bajo sobre el horizonte: perfecto para mirarlo desde un mirador.']},
+ {id:'shoemaker',n:'Shoemaker-Levy 9',k:'El cometa que chocó con Júpiter',t:'En julio de 1994 sus fragmentos se estrellaron contra Júpiter: el primer choque entre dos cuerpos del sistema solar que la humanidad vio en directo.',f:[['1993','año de su descubrimiento'],['21','fragmentos'],['1994','año del impacto'],['6 días','duró la lluvia de impactos']],
+  c:['La gravedad de Júpiter lo había partido en pedazos en 1992, en un paso muy cercano.','Las manchas oscuras que dejaron los impactos en Júpiter eran más grandes que la Tierra y duraron meses.','Ayudó a entender que Júpiter funciona como escudo: atrae cuerpos que de otra forma podrían cruzarse en nuestro camino.']}];
+const comHost=$('cometas');
+function lanzarCometas(){
+ const W=comHost.clientWidth,H=comHost.clientHeight;
+ comHost.innerHTML=COM.map((c,i)=>{
+  const fromLeft=i%2===0,y1=H*(.1+((i*0.19)%0.7)),y2=H*(.2+(((i+2)*0.23)%0.7));
+  const x1=fromLeft?-220:W+60,x2=fromLeft?W+60:-220,ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI,len=120+(i%3)*40;
+  return `<a class="cometa" href="#cometa-${c.id}" aria-label="${c.n}" style="--x1:${x1}px;--y1:${y1}px;--x2:${x2}px;--y2:${y2}px;--rot:${ang}deg;--len:${len}px;--t:${24+i*5}s;--dl:-${i*9+3}s"><i></i><b></b><em>${c.n}</em></a>`}).join('');
+}
+lanzarCometas();addEventListener('resize',()=>{clearTimeout(lanzarCometas.t);lanzarCometas.t=setTimeout(lanzarCometas,300)});
+let comAnim=null;
+function dibujaCometa(seed){
+ const cv=$('cCanvas'),cx=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);cancelAnimationFrame(comAnim);
+ const size=()=>{cv.width=innerWidth*d;cv.height=innerHeight*d};size();
+ const stars=Array.from({length:400},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.2+.3,a:Math.random()}));
+ const parts=[];const t0=performance.now();
+ const step=now=>{
+  if(!$('ncom').classList.contains('on'))return;
+  const W=cv.width,H=cv.height,t=(now-t0)/1000;
+  cx.fillStyle='#02030a';cx.fillRect(0,0,W,H);
+  for(const s of stars){cx.fillStyle=`rgba(230,235,255,${.3+.5*Math.abs(Math.sin(t*.7+s.a*9))})`;cx.fillRect(s.x*W,s.y*H,s.r*d,s.r*d)}
+  const ent=Math.min(1,t/1.8),e=1-Math.pow(1-ent,3);
+  const hx=W*(1.15-.45*e)+Math.sin(t*.3)*8*d,hy=H*(.12+.26*e)+Math.cos(t*.25)*6*d,dir=Math.atan2(-.26,.45);
+  for(let k=0;k<6;k++)parts.push({x:hx,y:hy,vx:(Math.cos(dir)*1.6+(Math.random()-.5)*.5)*d,vy:(Math.sin(dir)*1.6+(Math.random()-.5)*.5)*d,l:1,g:Math.random()<.5});
+  cx.globalCompositeOperation='lighter';
+  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.x+=q.vx*2.2;q.y+=q.vy*2.2+(q.g?.25*d:0);q.l-=.006;if(q.l<=0){parts.splice(i,1);continue}
+   cx.fillStyle=q.g?`rgba(255,225,190,${q.l*.18})`:`rgba(150,190,255,${q.l*.22})`;cx.beginPath();cx.arc(q.x,q.y,(1+(1-q.l)*9)*d,0,7);cx.fill()}
+  const gl=cx.createRadialGradient(hx,hy,0,hx,hy,60*d);gl.addColorStop(0,'rgba(255,255,255,1)');gl.addColorStop(.12,'rgba(210,230,255,.9)');gl.addColorStop(.4,'rgba(120,170,255,.25)');gl.addColorStop(1,'rgba(80,120,255,0)');
+  cx.fillStyle=gl;cx.beginPath();cx.arc(hx,hy,60*d,0,7);cx.fill();cx.globalCompositeOperation='source-over';
+  if(t>1.2)$('ncom').classList.add('ready');
+  comAnim=requestAnimationFrame(step)};
+ comAnim=requestAnimationFrame(step);
+}
+function abrirCometa(i){
+ const c=COM[i],nc=$('ncom');
+ $('cK').textContent=c.k;$('cNom').textContent=c.n;$('cLead').textContent=c.t;
+ $('cFacts').innerHTML=c.f.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ $('cCur').innerHTML=c.c.map(x=>`<li>${x}</li>`).join('');
+ const a=COM[(i+COM.length-1)%COM.length],b=COM[(i+1)%COM.length];
+ $('cPrev').textContent='← '+a.n;$('cPrev').onclick=()=>{location.hash='cometa-'+a.id};
+ $('cNext').textContent=b.n+' →';$('cNext').onclick=()=>{location.hash='cometa-'+b.id};
+ nc.scrollTop=0;nc.classList.remove('ready');nc.classList.add('on');dibujaCometa(i);$('comCerrar').focus({preventScroll:true});
+}
+$('comCerrar').onclick=()=>{location.hash='sistema'};
 
 /* ---------- Galería ---------- */
 const GAL=[
@@ -779,7 +969,7 @@ function ajustes(a){
 async function cargar(){
  if(!API.on){$('vacio').hidden=false;return}
  try{const d=await API.get();cartas=(d.cartas||[]).sort((a,b)=>b.fecha-a.fecha);render();ajustes(d.ajustes||{});
-  FRASES=d.frases||{};if(actualId&&$('pEdBox').hidden)$('pVerso').textContent=FRASES[actualId]||VERSOS[actualId].y}
+  FRASES=d.frases||{};if($('nluna').classList.contains('on')&&!document.querySelector('#lfrases textarea:not([hidden])'))['luna1','luna2'].forEach(k=>{const q=$('q_'+k);if(q)q.textContent=FRASES[k]||FRASES_LUNA[k]});if(actualId&&$('pEdBox').hidden)$('pVerso').textContent=FRASES[actualId]||VERSOS[actualId].y}
  catch(e){$('vacio').hidden=cartas.length>0}
 }
 cargar();setInterval(()=>{if(!document.hidden)cargar()},60000);
