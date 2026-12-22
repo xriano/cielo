@@ -169,9 +169,9 @@ nav a:hover{color:var(--ink)}
   <div id="cometas" aria-label="Cometas"></div>
   <a class="orion" href="#constelaciones" aria-label="Abrir la guía de constelaciones">
     <svg viewBox="0 0 120 80" aria-hidden="true"><g class="bs"><circle cx="20" cy="58" r="3.2"/><circle cx="60" cy="40" r="3.6"/><circle cx="100" cy="22" r="3"/></g></svg>
-    <span>El Cinturón de Orión · <b>Guía de constelaciones</b></span>
+    
   </a>
-  <div class="sis-h"><p style="color:var(--rose);margin:0">Capa II · Nuestro vecindario</p><h2>El sistema solar</h2><p>Pasa el cursor por cada planeta y tócalo para visitarlo. Si cruza un cometa, atrápalo.</p></div>
+  <div class="sis-h"><p style="color:var(--rose);margin:0">Capa II · Nuestro vecindario</p><h2>El sistema solar</h2></div>
   <div class="orb" id="orb"></div>
   <div class="tip"><small id="tipK">Ocho planetas y un enano</small><h3 id="tipN">Elige un mundo</h3><p id="tipT">Cada uno tiene sus colores, su ritmo y una historia que contar.</p></div>
 </section>
@@ -250,6 +250,9 @@ nav a:hover{color:var(--ink)}
 .verso figcaption{margin-top:10px;font-size:13px;color:var(--dim)}
 .verso p{margin:26px 0 0;font:500 clamp(21px,2.4vw,27px)/1.45 Cormorant,serif;color:#f1eff9}
 #pEdit{margin-top:18px}#pEdTxt{width:100%;min-height:120px;font:16px Outfit;background:#0f1330;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px}
+.verso blockquote,.lfrases blockquote{white-space:pre-line}
+.verso blockquote.largo,.lfrases blockquote.largo{font-size:clamp(21px,2.3vw,27px);line-height:1.55;text-align:left}
+.lfrases blockquote.largo{max-width:760px;margin:0 auto}
 .pclose{position:fixed;top:16px;right:16px;z-index:3;background:rgba(0,0,0,.5)}
 </style>
 <style>
@@ -304,6 +307,13 @@ nav a:hover{color:var(--ink)}
 .lgrid b{display:block;font:500 clamp(30px,4vw,42px)/1.1 Cormorant,serif;color:#e9e6dc}
 .lgrid span{display:block;color:var(--rose);font-size:14px;margin:4px 0 6px}
 .lgrid p{margin:0;color:#c9c7dc;font-size:15px}
+.lfotos{max-width:1200px;margin:0 auto;padding:30px 20px 20px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.lfotos figure{margin:0}
+.lfotos img{width:100%;display:block;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);transition:transform 1.2s var(--ease)}
+.lfotos img:hover{transform:scale(1.02)}
+.lfotos .lf1 img{aspect-ratio:9/14;object-fit:cover}
+.lfotos figcaption{color:#c9c7dc;font-size:15px;margin-top:12px;max-width:520px}
+@media(max-width:760px){.lfotos{grid-template-columns:1fr}}
 .lfrases{max-width:900px;margin:0 auto;padding:60px 20px 100px;display:grid;gap:44px;text-align:center}
 .lfrases blockquote{margin:0;font:italic 500 clamp(26px,3.6vw,40px)/1.3 Cormorant,serif;color:#efeadb}
 .lfrases .ed{margin-top:12px}
@@ -315,8 +325,10 @@ nav a:hover{color:var(--ink)}
 <div id="nluna" role="dialog" aria-modal="true" aria-labelledby="lTit">
   <button class="pclose" id="lCerrar">← Volver</button>
   <section class="lhero"><div id="lunaGrande"></div><div><p class="k">Nuestra compañera</p><h2 id="lTit">La Luna</h2>
-   <p class="lead">Es el único lugar fuera de la Tierra donde ha caminado un ser humano, y el primer astro que miramos de niños. Desde el mirador cambia cada noche, pero nunca deja de volver.</p><p id="lFase"></p></div></section>
+   <p class="lead">Es el único lugar fuera de la Tierra donde ha caminado un ser humano, y el primer astro que miramos de niños. Desde el mirador cambia cada noche, pero nunca deja de volver.</p><p id="lFase"></p><p id="lFaseViva" style="color:var(--rose);font:italic 500 24px Cormorant,serif;margin:6px 0 0;min-height:1.2em"></p></div></section>
   <section class="lcur"><h3>Curiosidades</h3><div class="lgrid" id="lgrid"></div></section>
+  <section class="lfotos"><figure class="lf1"><img src="img/luna-relieve.webp" alt="La superficie de la Luna de cerca, con mares oscuros y cráteres" loading="lazy"><figcaption>De cerca, su piel cuenta su historia: los mares oscuros son lava antigua y cada cráter, un choque de hace millones de años.</figcaption></figure>
+  <figure class="lf2"><img src="img/luna-llena.webp" alt="La Luna llena con el cráter Tycho y sus rayos" loading="lazy"><figcaption>Luna llena. Abajo brilla el cráter Tycho, con rayos de polvo claro que cruzan casi toda su cara.</figcaption></figure></section>
   <section class="lfrases" id="lfrases"></section>
 </div>
 <style>
@@ -601,7 +613,7 @@ const LUNAS={
  urano:[{n:'Titania',r:.1,d:1.9,c:'#b9ada0',v:.9},{n:'Oberón',r:.1,d:2.45,c:'#9a8f86',v:.6}],
  neptuno:[{n:'Tritón',r:.14,d:2.2,c:'#e6dccf',v:-.8}],
  pluton:[{n:'Caronte',r:.5,d:2.3,c:'#9b9188',v:.6}]};
-const VERSOS={"sol":{"y":"El Sol es el centro alrededor del cual todo gira. Desde que llegaste, mi mundo empezó a orbitar a tu alrededor, y no conozco una luz más cálida que la tuya."},"mercurio": {"q": "Hermes, de muchos recursos, de astucia sutil, mensajero que nació al amanecer y al mediodía ya tocaba la lira.", "a": "Himno homérico a Hermes (s. VI a. C.)", "y": "Así como Hermes, tu mente va más rápido que el mundo. Antes que tu belleza, fue tu inteligencia la que empezó a distorsionar mi realidad."}, "venus": {"q": "Héspero, tú traes de vuelta todo lo que dispersó la brillante Aurora.", "a": "Safo, fragmento 104 (s. VI a. C.)", "y": "Así como en la noche admiras las estrellas más resplandecientes, yo me jacto de poder admirarte, una estrella que ninguna logra igualar."}, "tierra": {"q": "Cantaré a la Tierra, madre de todos, de firmes cimientos, la más antigua.", "a": "Himno homérico a Gea", "y": "De todo el universo, este es el único lugar donde existen tus ojos color miel. Solo por eso, este planeta ya vale la pena."}, "marte": {"q": "Marte, vencido por la eterna herida del amor, se recuesta en el regazo de Venus y alimenta de amor sus ojos ávidos mirándola.", "a": "Lucrecio, De rerum natura I (s. I a. C.)", "y": "Hasta el dios de la guerra se rindió ante una mirada. Y ahora creo que encontré esa mirada que me desarma de un solo vistazo, disolviendo el universo ante tus ojos."}, "jupiter": {"q": "Comencemos por Zeus: de él están llenos todos los caminos, todas las plazas de los hombres, el mar y los puertos.", "a": "Arato, Fenómenos (s. III a. C.)", "y": "Júpiter desvía cometas con su gravedad, cambiando su destino. Tú, mi Júpiter, cambias mi trayectoria con esos crespos que me atraen con una fuerza de gravedad de la cual no quiero escapar."}, "saturno": {"q": "Sé que soy mortal, criatura de un día; pero cuando sigo las espirales de los astros, ya no toco la tierra con los pies.", "a": "Claudio Ptolomeo, Antología Palatina IX 577 (s. II)", "y": "Saturno presume sus anillos, hermosos aunque peligrosos. Pero tú, sin necesidad de adornos, provocas la misma ilusión con tu silueta tan sinuosa que mi mente se pierde en pensamientos poco éticos."}, "urano": {"q": "Miras las estrellas, Estrella mía. ¡Ojalá yo fuera el cielo, para mirarte con muchos ojos!", "a": "Atribuido a Platón, Antología Palatina VII 669", "y": "Urano era el cielo mismo para los griegos. Si yo pudiera serlo, también te miraría como a mi cielo."}, "neptuno": {"q": "Salve, Poseidón, que ciñes la tierra, el de oscura cabellera.", "a": "Himno homérico a Poseidón", "y": "Tus crespos tienen el vaivén de las olas de Neptuno: me arrastran mar adentro y, sinceramente, no tengo ninguna intención de volver a la orilla."}, "pluton": {"q": "A la naturaleza le gusta ocultarse.", "a": "Heráclito, fragmento 123 (s. V a. C.)", "y": "Plutón no se revela de golpe; solo se deja conocer por quien tiene la paciencia de llegar tan lejos. Y yo, sin prisa, disfruto de conocer mientras revelo tu historia en esta roca llamada planeta."}};
+const VERSOS={"sol": {"y": "El Sol, una inmensa bola de fuego. Imponente, inhóspito e impactante. Lleno de luz y calor, con sus arcos solares extendiéndose como llamaradas, tan intensos como tu propio ser.\n\nUn ser lleno de energía, luz y fuego. Un ser que no se detiene, que avanza y derrite todo a su paso. Que no conoce la quietud, que incluso en sus momentos de calma sigue ardiendo por dentro.\n\nUn ser capaz de devorar el universo entero con tal de saciar su hambre de luz. Que puede dar vida con su calor, pero también consumir todo aquello que se atreva a acercarse demasiado.\n\nEse es tu ser, un Sol. No solamente por la luz que llevas contigo, sino por esa fuerza que parece no tener límites. Una energía imposible de ignorar, de esas que no necesitan anunciar su presencia porque basta con estar ahí para hacerse notar."}, "mercurio": {"q": "Hermes, de muchos recursos, de astucia sutil, mensajero que nació al amanecer y al mediodía ya tocaba la lira.", "a": "Himno homérico a Hermes (s. VI a. C.)", "y": "Así como Hermes, tu mente va más rápido que el mundo. Antes que tu belleza, fue tu inteligencia la que empezó a distorsionar mi realidad."}, "venus": {"q": "Héspero, tú traes de vuelta todo lo que dispersó la brillante Aurora.", "a": "Safo, fragmento 104 (s. VI a. C.)", "y": "Así como en la noche admiras las estrellas más resplandecientes, yo me jacto de poder admirarte, una estrella que ninguna logra igualar."}, "tierra": {"q": "Cantaré a la Tierra, madre de todos, de firmes cimientos, la más antigua.", "a": "Himno homérico a Gea", "y": "De todo el universo, este es el único lugar donde existen tus ojos color miel. Solo por eso, este planeta ya vale la pena."}, "marte": {"q": "Marte, vencido por la eterna herida del amor, se recuesta en el regazo de Venus y alimenta de amor sus ojos ávidos mirándola.", "a": "Lucrecio, De rerum natura I (s. I a. C.)", "y": "Hasta el dios de la guerra se rindió ante una mirada. Y ahora creo que encontré esa mirada que me desarma de un solo vistazo, disolviendo el universo ante tus ojos."}, "jupiter": {"q": "Comencemos por Zeus: de él están llenos todos los caminos, todas las plazas de los hombres, el mar y los puertos.", "a": "Arato, Fenómenos (s. III a. C.)", "y": "Júpiter desvía cometas con su gravedad, cambiando su destino. Tú, mi Júpiter, cambias mi trayectoria con esos crespos que me atraen con una fuerza de gravedad de la cual no quiero escapar."}, "saturno": {"q": "Sé que soy mortal, criatura de un día; pero cuando sigo las espirales de los astros, ya no toco la tierra con los pies.", "a": "Claudio Ptolomeo, Antología Palatina IX 577 (s. II)", "y": "Saturno presume sus anillos, hermosos aunque peligrosos. Pero tú, sin necesidad de adornos, provocas la misma ilusión con tu silueta tan sinuosa que mi mente se pierde en pensamientos poco éticos."}, "urano": {"q": "Miras las estrellas, Estrella mía. ¡Ojalá yo fuera el cielo, para mirarte con muchos ojos!", "a": "Atribuido a Platón, Antología Palatina VII 669", "y": "Urano era el cielo mismo para los griegos. Si yo pudiera serlo, también te miraría como a mi cielo."}, "neptuno": {"q": "Salve, Poseidón, que ciñes la tierra, el de oscura cabellera.", "a": "Himno homérico a Poseidón", "y": "Tus crespos tienen el vaivén de las olas de Neptuno: me arrastran mar adentro y, sinceramente, no tengo ninguna intención de volver a la orilla."}, "pluton": {"q": "A la naturaleza le gusta ocultarse.", "a": "Heráclito, fragmento 123 (s. V a. C.)", "y": "Plutón no se revela de golpe; solo se deja conocer por quien tiene la paciencia de llegar tan lejos. Y yo, sin prisa, disfruto de conocer mientras revelo tu historia en esta roca llamada planeta."}};
 const texOf=p=>`img/tx/${p.id}.jpg`;
 const ball=(p,sz)=>`<i class="ball" style="width:${sz}px;height:${sz}px;--d:${sz}px;background-image:url('${texOf(p)}');--glow:${p.c};--sp:${18+Math.random()*14|0}s"></i>`;
 const orbsHTML=(p,sz)=>{const L=LUNAS[p.id];if(!L)return '';return `<span class="orbs" style="--c:${sz/2}px">${L.map((m,i)=>`<i style="--o:${Math.max(sz/2+6,sz/2*m.d*.62)}px;--z:${Math.max(2.5,Math.min(7,sz*m.r*.35))}px;--mc:${m.c};--t:${(9/Math.abs(m.v)).toFixed(1)}s;--dl:-${i*1.7}s;${m.v<0?'animation-direction:reverse;':''}"></i>`).join('')}</span>`};
@@ -743,7 +755,7 @@ const CURIOS=[['384.400 km','de distancia media','La luz que refleja tarda poco 
  ['Luz cenicienta','la Tierra la ilumina','En las noches de luna creciente, la parte oscura brilla un poco: es luz del sol reflejada por la Tierra.'],
  ['Una ilusión','más grande en el horizonte','Al salir parece enorme, pero mide lo mismo: es un truco de nuestro cerebro.']];
 $('lgrid').innerHTML=CURIOS.map(([b,s,p])=>`<div><b>${b}</b><span>${s}</span><p>${p}</p></div>`).join('');
-const FRASES_LUNA={luna1:'Desde el mirador te he visto mirarla como si fuera la primera vez, y entendí que yo te miro a ti igual.',luna2:'La Luna cambia de forma cada noche y aun así nunca deja de ser hermosa. Tú también.'};
+const FRASES_LUNA={"luna1": "Aún es muy pronto para decir que conozco cada una de tus fases. Como la Luna, cuando la vi por primera vez, no sabía cuántas formas podía adoptar, ni todo lo que escondía detrás de cada una de ellas. Pero había algo que sí sabía: que cada vez que mirara hacia la oscuridad de la noche, allí estaría, acompañándome en cada paso.\n\nSiendo confidente de mis deseos, consejera de mis pensamientos y cómplice de aquellas cosas que solamente la noche conoce.\n\nQuizá con el tiempo logre comprender cada una de tus fases, esas que te hacen cambiar sin dejar de ser tú. Conocer tus noches de luna llena, tus cuartos menguantes y hasta esos momentos en los que pareces desaparecer por completo.\n\nPero por ahora no tengo prisa. Me conformo con contemplarte, descubrir tus pequeños cambios y aprender de ti. Porque, al igual que la Luna, sospecho que todavía guardas muchas formas de sorprenderme.\n\nY quién sabe, quizá algún día conozca ese lado de ti que todavía permanece oculto, ese que ni siquiera la luz alcanza a revelar.", "luna2": "La Luna cambia de forma cada noche y aun así nunca deja de ser hermosa. Tú también.\n\nHay noches en las que se muestra en toda su plenitud, otras en las que apenas deja ver una pequeña parte de sí misma y algunas en las que parece desaparecer por completo. Pero eso no significa que haya dejado de existir, simplemente está atravesando otra de sus fases.\n\nY creo que ahí está lo maravilloso de ti. No necesitas mostrar siempre tu lado más luminoso para seguir siendo alguien extraordinaria. También hay belleza en tus silencios, en tus días difíciles y en esas pequeñas partes de ti que todavía no conozco.\n\nAl fin y al cabo, no quisiera conocerte solamente en tus noches de luna llena, también me gustaría descubrir cada una de tus fases."};
 let esAdminL=false;
 function pintaFrasesLuna(){
  $('lfrases').innerHTML=['luna1','luna2'].map((k,i)=>`${i?'<div class="sep"></div>':''}<figure style="margin:0"><blockquote id="q_${k}"></blockquote>${esAdminL?`<div class="ed"><button data-ed="${k}">Editar frase</button><div hidden id="b_${k}"><textarea id="t_${k}" maxlength="600" aria-label="Frase de la Luna ${i+1}"></textarea><div class="row" style="justify-content:center;margin-top:10px"><button class="pri" data-ok="${k}">Guardar frase</button><button data-no="${k}">Cancelar</button></div><p class="msg" id="m_${k}"></p></div></div>`:''}</figure>`).join('');
@@ -755,15 +767,35 @@ $('lfrases').addEventListener('click',async e=>{const t=e.target;
  if(t.dataset.no){pintaFrasesLuna()}
  if(t.dataset.ok){const k=t.dataset.ok,v=$('t_'+k).value.trim();if(!v)return;$('m_'+k).textContent='Guardando…';
   try{await guardarFrase(k,v);pintaFrasesLuna()}catch(err){$('m_'+k).textContent='No se pudo guardar: '+(err.message||'inténtalo de nuevo')}}});
-let lunaAnim=null;
+let lunaAnim=null,LV=null;
+function lunaViva(lg,pnow){
+ if(!window.THREE||!MOON.tex)return false;
+ if(!LV){const T=THREE,cv=document.createElement('canvas');const rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rd.setPixelRatio(Math.min(2,devicePixelRatio||1));rd.outputEncoding=T.sRGBEncoding;
+  const sc=new T.Scene(),cam=new T.OrthographicCamera(-1.02,1.02,1.02,-1.02,.1,10);cam.position.z=5;
+  const sph=new T.Mesh(new T.SphereGeometry(1,128,128),new T.MeshStandardMaterial({map:MOON.tex,roughness:1,metalness:0}));sph.rotation.y=-Math.PI/2;sc.add(sph);
+  const sun=new T.DirectionalLight(0xffffff,2.1);sc.add(sun);sc.add(new T.AmbientLight(0x8899ff,.04));LV={rd,sc,cam,sun,sph,cv}}
+ lg.innerHTML='';lg.appendChild(LV.cv);LV.cv.style.width='100%';LV.cv.style.height='100%';
+ const sz=()=>{const w=lg.clientWidth||400;LV.rd.setSize(w,w,false)};sz();
+ const per=16,t0=performance.now(),p0=pnow;let last=t0;
+ cancelAnimationFrame(lunaAnim);
+ const step=now=>{if(!$('nluna').classList.contains('on'))return;
+  const t=(now-t0)/1000,ph=((p0+t/per)%1+1)%1,a=ph*2*Math.PI;
+  LV.sun.position.set(Math.sin(a)*5,0,-Math.cos(a)*5);LV.sph.rotation.y=-Math.PI/2+Math.sin(t*.35)*.06;LV.sph.rotation.x=Math.cos(t*.27)*.04;
+  LV.rd.render(LV.sc,LV.cam);
+  if(now-last>250){last=now;$('lFaseViva').textContent=nameOf(ph)}
+  lunaAnim=requestAnimationFrame(step)};
+ if(reduce){LV.sun.position.set(Math.sin(p0*2*Math.PI)*5,0,-Math.cos(p0*2*Math.PI)*5);LV.rd.render(LV.sc,LV.cam);$('lFaseViva').textContent=nameOf(p0)}
+ else lunaAnim=requestAnimationFrame(step);
+ return true;
+}
 function abrirLuna(){
  const pnow=phaseAt(new Date());$('lFase').textContent=`Esta noche: ${nameOf(pnow).toLowerCase()}, ${Math.round((1-Math.cos(2*Math.PI*pnow))/2*100)} % iluminada.`;
  esAdminL=!$('pEdit').hidden;pintaFrasesLuna();
- let q=0;const lg=$('lunaGrande');lg.innerHTML=moonHTML(pnow,520);hydrateMoons(lg);
- clearInterval(lunaAnim);lunaAnim=setInterval(()=>{if(!$('nluna').classList.contains('on')){clearInterval(lunaAnim);return}q=(q+1)%17;const ph=q===16?pnow:q/16,u=moonURL(ph);if(u){const im=lg.querySelector('img');if(im)im.src=u}},reduce?60000:900);
+ const lg=$('lunaGrande');if(!lunaViva(lg,pnow)){lg.innerHTML=moonHTML(pnow,520);hydrateMoons(lg);$('lFaseViva').textContent=''}
 }
 $('lCerrar').onclick=()=>{history.length>1?history.back():(location.hash='luna')};
 
+new MutationObserver(()=>document.querySelectorAll('.verso blockquote,.lfrases blockquote').forEach(q=>q.classList.toggle('largo',q.textContent.length>220))).observe(document.body,{subtree:true,childList:true,characterData:true});
 /* ---------- Cometas ---------- */
 const COM=[
  {id:'halley',n:'Cometa Halley',k:'El más famoso de todos',t:'Vuelve cada 76 años: es el único cometa brillante que una persona puede ver dos veces en su vida.',f:[['~76 años','tarda en volver'],['1986','su última visita'],['2061','su próximo regreso'],['15 km','de largo mide su núcleo']],
