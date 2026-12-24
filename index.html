@@ -47,7 +47,7 @@ nav a:hover{color:var(--ink)}
 @media(max-width:600px){nav div{display:none}#dots{display:none}.mirador{height:20%;left:2%}}
 </style>
 <div id="stage" aria-hidden="true"></div><canvas id="sky" aria-hidden="true"></canvas>
-<nav><b>Cosmos</b><div><a href="#sistema">Sistema solar</a><a href="#historia">Historia</a><a href="#nuestra-luna">La Luna</a><a href="#calendario">Calendario</a><a href="#galeria">Galería</a><a href="#cartas">Cartas</a></div></nav>
+<nav><b>Cosmos</b><div><a href="#sistema">Sistema solar</a><a href="#navidad" class="nvLink" hidden>Navidad</a><a href="#historia">Historia</a><a href="#nuestra-luna">La Luna</a><a href="#calendario">Calendario</a><a href="#galeria">Galería</a><a href="#cartas">Cartas</a></div></nav>
 <div id="dots"></div>
 <main>
 
@@ -352,6 +352,43 @@ nav a:hover{color:var(--ink)}
    <h3 style="font-size:34px;margin-top:20px">Curiosidades</h3><ul class="ccur" id="cCur"></ul>
    <div class="pnav"><button id="cPrev"></button><button id="cNext"></button></div></div>
 </div>
+<style>
+#navidad{position:fixed;inset:0;z-index:55;background:radial-gradient(ellipse at 50% 30%,#0d1236,#02030a 70%);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+#navidad.on{opacity:1;visibility:visible}
+#nvMoon,#nvSky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#nvSky{pointer-events:none}
+#nvRing{position:absolute;left:50%;top:44%;width:120px;height:120px;margin:-60px 0 0 -60px;border:1.5px solid rgba(255,214,150,.9);border-radius:50%;box-shadow:0 0 20px rgba(255,200,120,.6);opacity:0;transition:opacity .8s;pointer-events:none;animation:anillo 2.2s ease-in-out infinite}
+#nvRing.on{opacity:1}
+@keyframes anillo{50%{transform:scale(1.18)}}
+.nvCard{position:absolute;left:50%;bottom:28px;translate:-50% 0;width:min(760px,calc(100% - 32px));padding:22px 26px;border-radius:20px;background:rgba(4,6,20,.72);backdrop-filter:blur(10px);border:1px solid var(--line);text-align:center;transition:opacity .6s,transform .6s}
+.nvCard.cambia{opacity:0;transform:translateY(14px)}
+.nvCard .k{color:#ffd28a;font-size:14px;margin:0}
+.nvCard h2{font-size:clamp(32px,5vw,54px);margin:4px 0 8px}
+.nvCard p{margin:0 auto;max-width:640px;color:#dcdbee;font-size:16px;white-space:pre-line}
+.nvCard .yo{margin-top:12px;font:italic 500 clamp(19px,2.2vw,24px)/1.4 Cormorant,serif;color:#ffe2b0}
+.nvNav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+.nvDots{display:flex;gap:6px}.nvDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}.nvDots i.on{background:#ffd28a}
+#nvEstrella{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:none;border:0;padding:0;min-height:0;cursor:pointer;display:none}
+#nvEstrella:focus-visible{outline:2px solid #ffd28a}
+#nvDeseo{display:none;margin-top:14px}
+#nvDeseo textarea{width:100%;min-height:90px;font:16px Outfit;background:rgba(15,19,48,.9);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;resize:vertical}
+.nvGo{background:#ffd28a;color:#2a1600;border:0;font-weight:500}
+#nvAbrir{position:fixed;left:18px;bottom:18px;z-index:21;display:none;align-items:center;gap:10px;padding:0 20px 0 14px;min-height:48px;border-radius:999px;border:1px solid rgba(255,210,138,.6);background:rgba(10,8,20,.75);color:#ffe2b0;text-decoration:none;font-size:15px;backdrop-filter:blur(6px);box-shadow:0 0 24px rgba(255,200,120,.25);animation:brillo 3s ease-in-out infinite}
+#nvAbrir b{width:12px;height:12px;border-radius:50%;background:#fff3d6;box-shadow:0 0 10px 3px #ffd28a}
+@keyframes brillo{50%{box-shadow:0 0 34px rgba(255,200,120,.5)}}
+.pv #nvAbrir{display:none!important}
+@media(max-width:600px){.nvCard{bottom:12px;padding:16px}.nvCard p{font-size:15px}#nvRing{top:36%}}
+</style>
+<a id="nvAbrir" href="#navidad"><b></b>Un regalo bajo la Luna llena</a>
+<div id="navidad" role="dialog" aria-modal="true" aria-labelledby="nvTit">
+  <canvas id="nvMoon" aria-hidden="true"></canvas><canvas id="nvSky" aria-hidden="true"></canvas>
+  <div id="nvRing"></div><button id="nvEstrella" aria-label="Atrapar la estrella fugaz"></button>
+  <button class="pclose" id="nvCerrar">Cerrar</button>
+  <div class="nvCard" id="nvCard"><p class="k" id="nvK"></p><h2 id="nvTit"></h2><p id="nvTxt"></p><p class="yo" id="nvYo"></p>
+   <div id="nvDeseo"><textarea id="nvDeseoTxt" maxlength="400" placeholder="Escribe aquí tu deseo… solo lo sabrá el cielo" aria-label="Tu deseo de Navidad"></textarea><div class="row" style="justify-content:center;margin-top:10px"><button class="nvGo" id="nvEnviar">Enviar a las estrellas</button></div></div>
+   <div id="nvAdm" hidden style="margin-top:10px"></div>
+   <div class="nvNav"><button id="nvPrev">← Anterior</button><span class="nvDots" id="nvDots"></span><button id="nvNext">Siguiente →</button></div></div>
+</div>
 <div id="planeta" role="dialog" aria-modal="true" aria-labelledby="pNom">
   <button class="pclose" id="pCerrar">← Volver al sistema solar</button>
   <canvas id="pCanvas"></canvas><div class="ph"></div>
@@ -420,6 +457,19 @@ nav a:hover{color:var(--ink)}
 </section>
 
 <style>
+.regalos{margin-bottom:60px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:22px}
+.rg{border:1px solid var(--line);border-radius:20px;padding:18px;background:linear-gradient(#0a0d24,#05060f);text-align:left;display:grid;gap:8px;min-height:0;color:var(--ink)}
+.rg svg{width:100%;aspect-ratio:1.4/1;display:block;border-radius:14px;background:radial-gradient(circle at 50% 40%,#121842,#05060f 75%)}
+.rg line{stroke:rgba(255,214,150,.0);stroke-width:.6}.rg.abierto line{stroke:rgba(255,214,150,.55)}
+.rg circle{fill:#6c7090}.rg.abierto circle{fill:#fff;filter:drop-shadow(0 0 2px #ffd28a)}
+.rg b{font:500 26px Cormorant,serif}.rg small{color:var(--dim)}.rg.abierto small{color:#ffd28a}
+.rg:not(.abierto){cursor:default;opacity:.8}
+#dReg .rsvg{width:100%;height:30vh;display:block;background:radial-gradient(circle at 50% 40%,#121842,#05060f 75%)}
+#dReg .rsvg line{stroke:rgba(255,214,150,.7);stroke-width:.5;stroke-dasharray:80;stroke-dashoffset:80;animation:traza 2.4s ease forwards}
+#dReg .rsvg circle{fill:#fff;opacity:0;animation:enciende .5s ease forwards;filter:drop-shadow(0 0 2px #ffd28a)}
+@keyframes traza{to{stroke-dashoffset:0}}@keyframes enciende{to{opacity:1}}
+#dReg .rtx{white-space:pre-line;font:italic 500 clamp(19px,2.2vw,23px)/1.5 Cormorant,serif;color:#f1ece0;margin:12px 0 0}
 .cartas h2{font-size:clamp(36px,5vw,56px)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:30px}
 .carta{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0a0d24;text-align:left;padding:0;display:flex;flex-direction:column;min-height:0;opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s,box-shadow .4s}
@@ -435,6 +485,7 @@ nav a:hover{color:var(--ink)}
 <section class="band cartas" id="cartas" data-l="5" data-n="10" data-label="Cartas">
   <div class="wrap">
     <div class="slide" style="margin-bottom:40px"><div class="ci" style="background-image:url(img/nube-magallanes.webp)"></div><div class="ct"><small>Capa X · Cartas</small><h2>Mensajes que llegan con la luz</h2><p>Cada carta viaja acompañada de una imagen del universo. Ábrelas sin prisa: fueron escritas pensando en ti.</p><a class="go" href="#cgrid">LEER LAS CARTAS</a></div></div>
+    <div class="regalos"><h2>Regalos de observación</h2><p style="color:var(--dim);max-width:640px;margin:6px 0 0">Tres constelaciones que se encienden en su fecha. Ninguna se puede abrir antes de tiempo… ni siquiera mirando muy fijo.</p><div class="rgrid" id="rgrid"></div></div>
     <h2>Cartas a las estrellas</h2>
     <p style="color:var(--dim);max-width:640px">Cada carta viaja acompañada de una imagen del universo. Ábrelas sin prisa.</p>
     <button id="adminBtn" hidden>+ Escribir una carta</button>
@@ -466,6 +517,7 @@ form textarea{min-height:180px;resize:vertical}
 </style>
 <footer><p>Mira arriba: alguien también lo está haciendo, pensando en ti.</p></footer>
 
+<dialog id="dReg"><div><svg class="rsvg" id="rSvg" viewBox="0 0 80 80" aria-hidden="true"></svg><div style="padding:24px 26px 8px"><p style="color:#ffd28a;margin:0;font-size:14px" id="rK"></p><h3 style="font-size:clamp(30px,5vw,44px)" id="rN"></h3><p class="rtx" id="rT"></p><div id="rAdm" hidden style="margin-top:12px"></div></div></div><div class="row" style="padding:0 26px 22px"><button id="rCerrar">Cerrar</button></div></dialog>
 <dialog id="dLeer"><div class="lect" id="lect"></div><div class="row" style="padding:0 28px 24px"><button class="del" id="borrar" hidden>Borrar carta</button><button id="cerrar">Cerrar</button></div></dialog>
 
 <dialog id="dNueva"><form id="fNueva">
@@ -528,7 +580,7 @@ $('dots').innerHTML=caps.map(c=>`<a href="#${c.id}" title="${c.dataset.n}. ${c.d
 const dots=[...$('dots').children];
 const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=caps.indexOf(e.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j))}}),{rootMargin:'-49% 0px -49% 0px'});
 caps.forEach(c=>dio.observe(c));
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(t&&!t.matches('[role=dialog]')){e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}});
 
 /* ---------- La noche en el mirador (capa 1) ---------- */
 const v=$('vid'),intro=$('intro');let vt=0,ip=0,heroMoon=null;
@@ -687,6 +739,8 @@ function fly(p,from){
  anim=requestAnimationFrame(step);
 }
 function route(){
+ const nvd=$('navidad');if(location.hash==='#navidad'){['planeta','conste','nluna','ncom'].forEach(i=>$(i).classList.remove('on','ready','bgin'));if(!nvd.classList.contains('on')){back=scrollY;document.body.style.overflow='hidden';document.body.classList.add('pv');abrirNavidad()}return}
+ if(nvd.classList.contains('on')){nvd.classList.remove('on');cancelAnimationFrame(nvAnim);document.body.style.overflow='';document.body.classList.remove('pv');scrollTo(0,back)}
  const ncm=$('ncom'),mc=location.hash.match(/^#cometa-([a-z]+)$/),ci=mc?COM.findIndex(c=>c.id===mc[1]):-1;
  if(ci>=0){['planeta','conste','nluna'].forEach(i=>$(i).classList.remove('on','ready','bgin'));cancelAnimationFrame(anim);if(!ncm.classList.contains('on'))back=scrollY;document.body.style.overflow='hidden';document.body.classList.add('pv');abrirCometa(ci);return}
  if(ncm.classList.contains('on')){ncm.classList.remove('on','ready');cancelAnimationFrame(comAnim);document.body.style.overflow='';document.body.classList.remove('pv');scrollTo(0,back)}
@@ -711,7 +765,7 @@ function route(){
 $('pCerrar').onclick=()=>{location.hash='sistema'};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ncom').classList.contains('on'))location.hash='sistema';else if(e.key==='Escape'&&$('nluna').classList.contains('on'))$('lCerrar').click();else if(e.key==='Escape'&&($('planeta').classList.contains('on')||$('conste').classList.contains('on')))location.hash='sistema'});
 addEventListener('hashchange',route);
-if(location.hash.startsWith('#planeta-')||location.hash==='#constelaciones'||location.hash==='#nuestra-luna'||location.hash.startsWith('#cometa-'))addEventListener('load',route);
+if(location.hash.startsWith('#planeta-')||location.hash==='#constelaciones'||location.hash==='#nuestra-luna'||location.hash.startsWith('#cometa-')||location.hash==='#navidad')addEventListener('load',route);
 
 /* ---------- Guía de constelaciones ---------- */
 const CON=[
@@ -851,6 +905,111 @@ function abrirCometa(i){
  nc.scrollTop=0;nc.classList.remove('ready');nc.classList.add('on');dibujaCometa(i);$('comCerrar').focus({preventScroll:true});
 }
 $('comCerrar').onclick=()=>{location.hash='sistema'};
+
+/* ---------- Especial de Navidad: viaje por los cráteres y deseo ---------- */
+const NV=[
+ {t:'intro',k:'Nochebuena de 2026',n:'La superluna de Navidad',x:'Esta noche la Luna llena está más cerca que nunca en el año: a unos 356.740 km. Es la superluna más grande de 2026, un poco más grande y más brillante que una luna llena cualquiera.\nNinguna luna llena se había acercado tanto desde 2018, y ninguna lo hará otra vez hasta 2028.',y:'Te invito a un viaje corto por sus cráteres más famosos. Prometo buenas vistas, datos curiosos y una sorpresa al final. El pasaje corre por mi cuenta.',z:1},
+ {t:'crater',k:'Parada 1 · Cráter Tycho',n:'Tycho',b:-43.3,l:-11.2,z:2.3,x:'Es el cráter más fácil de ver en luna llena: un punto brillante abajo, del que salen rayos de polvo claro que se extienden más de 1.500 km. Lleva el nombre del astrónomo Tycho Brahe y es joven para la Luna: tiene unos 108 millones de años.',y:'Es joven para la Luna y aun así es lo que más brilla. Sospecho que conozco a alguien así.'},
+ {t:'crater',k:'Parada 2 · Cráter Copérnico',n:'Copérnico',b:9.6,l:-20.1,z:2.3,x:'Lo llaman el "monarca de la Luna". Mide 93 km de ancho, tiene paredes en terrazas y montañas en su centro. Lleva el nombre de Nicolás Copérnico, quien se atrevió a decir que la Tierra gira alrededor del Sol.',y:'Copérnico explicó algo tan enorme que cambió para siempre la forma en que miramos el cielo. Tú haces algo parecido: siembras curiosidad en mini seres humanos que, quién sabe, algún día estarán allá arriba.'},
+ {t:'crater',k:'Parada 3 · Cráter Aristarco',n:'Aristarco',b:23.7,l:-47.4,z:2.4,x:'Es el lugar más brillante de toda la cara visible de la Luna, tanto que se distingue incluso cuando está a oscuras, iluminado solo por la luz que refleja la Tierra.',y:'Brilla incluso cuando todo alrededor está a oscuras. Tomo nota: hay personas que también brillan en sus días difíciles.'},
+ {t:'crater',k:'Parada 4 · Cráter Platón',n:'Platón',b:51.6,l:-9.4,z:2.3,x:'Su fondo es oscuro y liso porque se llenó de lava hace miles de millones de años; desde la Tierra parece un pequeño lago negro al norte de la Luna.',y:'Platón tenía una academia; tú tienes un salón lleno de preguntas. Los dos, lugares donde alguien aprende a mirar el mundo por primera vez.'},
+ {t:'crater',k:'Parada 5 · Mar de la Tranquilidad',n:'Base Tranquilidad',b:.67,l:23.47,z:2,x:'Aquí se posó el Apolo 11 el 20 de julio de 1969. Fue el primer lugar fuera de la Tierra donde caminó un ser humano, y sus huellas siguen ahí, porque en la Luna no hay viento que las borre.',y:'Fue el primer gran viaje a otro mundo, y todo empezó porque alguien se atrevió a decir «vamos». Me cae bien la gente así.'},
+ {t:'crater',k:'Parada 6 · Cráter Clavius',n:'Clavius',b:-58.4,l:-14.4,z:2,x:'Es uno de los cráteres más grandes de la cara visible: unos 225 km. En 2020, la NASA confirmó que allí hay moléculas de agua, incluso en las zonas iluminadas por el Sol.',y:'Es enorme, está lleno de marcas de golpes antiguos y aun así guarda agua. Las marcas no le quitaron nada; más bien le dieron carácter. Algo me dice que sabes de qué hablo.'},
+ {t:'deseo',k:'Un deseo de Navidad',n:'Una estrella para ti',x:'Mira: una estrella fugaz viene cruzando el cielo. Se va a detener solo para ti.\nCuando se quede quieta, tócala y pide tu deseo.',y:'',z:.55},
+ {t:'final',k:'25 de diciembre',n:'Feliz Navidad',x:'',y:'',z:1}];
+const NV_DEF='Que esta Navidad te trate bonito: buena comida, buenas risas y un cielo despejado. Por mi parte, sigo con la investigación; según mis registros, todavía me quedan muchas fases tuyas por conocer.';
+let nvI=0,nvR=null,nvAnim=null,nvState={b:0,l:0,z:1,ox:0,oy:0},nvTarget={b:0,l:0,z:1,ox:0,oy:0},nvStar=null,nvParts=[],nvFlakes=[];
+function nvTemporada(){const d=new Date(),m=d.getMonth()+1,dd=d.getDate();return (m===12&&dd>=20)||(m===1&&dd<=6)}
+if(nvTemporada()){$('nvAbrir').style.display='inline-flex';document.querySelectorAll('.nvLink').forEach(a=>a.hidden=false)}
+function nvInit(){
+ if(nvR||!window.THREE||!MOON.tex)return !!nvR;
+ const T=THREE,cv=$('nvMoon'),rd=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rd.setPixelRatio(Math.min(2,devicePixelRatio||1));rd.outputEncoding=T.sRGBEncoding;
+ const sc=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,10);cam.position.z=5;
+ const sph=new T.Mesh(new T.SphereGeometry(1,160,160),new T.MeshStandardMaterial({map:MOON.tex,roughness:1,metalness:0}));sc.add(sph);
+ const sun=new T.DirectionalLight(0xfff6e8,1.9);sun.position.set(-.6,.3,5);sc.add(sun);sc.add(new T.AmbientLight(0x8899ff,.08));
+ const sz=()=>{const w=innerWidth,h=innerHeight,a=w/h,s=1.25;rd.setSize(w,h,false);cam.left=-s*a;cam.right=s*a;cam.top=s;cam.bottom=-s;cam.updateProjectionMatrix()};sz();addEventListener('resize',sz);
+ nvR={rd,sc,cam,sph};return true;
+}
+function nvSkySize(){const c=$('nvSky'),d=Math.min(2,devicePixelRatio||1);c.width=innerWidth*d;c.height=innerHeight*d;nvFlakes=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.0006+.0002,w:Math.random()*6}))}
+function nvPaso(i){
+ nvI=Math.max(0,Math.min(NV.length-1,i));const s=NV[nvI],card=$('nvCard');
+ card.classList.add('cambia');
+ setTimeout(()=>{
+  $('nvK').textContent=s.k;$('nvTit').textContent=s.n;
+  $('nvTxt').textContent=s.t==='final'?'Fin del recorrido. Ninguna luna llena se había acercado tanto a la Tierra desde 2018, así que no estuvo mal como primera excursión.':s.x;
+  $('nvYo').textContent=s.t==='final'?(FRASES.navidad||NV_DEF):s.y;
+  $('nvDeseo').style.display='none';$('nvDeseoTxt').value='';
+  $('nvDots').innerHTML=NV.map((_,j)=>`<i class="${j===nvI?'on':''}"></i>`).join('');
+  $('nvPrev').disabled=nvI===0;$('nvNext').textContent=nvI===NV.length-1?'Volver al cielo':nvI===0?'Comenzar el viaje →':'Siguiente →';
+  const adm=!$('pEdit').hidden&&s.t==='final';$('nvAdm').hidden=!adm;
+  if(adm)$('nvAdm').innerHTML='<button id="nvEd">Editar mensaje final</button>';
+  card.classList.remove('cambia');
+ },nvI===0&&!$('navidad').classList.contains('on')?0:350);
+ const mob=innerWidth<640;
+ if(s.t==='crater')nvTarget={b:s.b,l:s.l,z:s.z,ox:0,oy:mob?.35:.15};
+ else if(s.t==='deseo')nvTarget={b:0,l:0,z:s.z,ox:mob?.55:1.35,oy:mob?-1.2:-.75};
+ else nvTarget={b:0,l:0,z:mob?.62:.52,ox:0,oy:mob?.5:.48};
+ $('nvRing').classList.toggle('on',s.t==='crater');
+ $('nvEstrella').style.display='none';nvStar=null;
+ if(s.t==='deseo')setTimeout(()=>{if(NV[nvI].t==='deseo')nvStar={t0:performance.now(),x0:-.05,y0:.12,x1:.5,y1:mob?.3:.36,state:'llega'}},1200);
+}
+$('nvCard').addEventListener('click',async e=>{if(e.target.id!=='nvEd')return;$('nvAdm').innerHTML='<textarea id="nvEdT" maxlength="800" style="width:100%;min-height:110px;font:16px Outfit;background:#0f1330;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px" aria-label="Mensaje final de Navidad"></textarea><div class="row" style="justify-content:center;margin-top:8px"><button class="nvGo" id="nvEdOk">Guardar mensaje</button></div><p class="msg" id="nvEdM"></p>';$('nvEdT').value=$('nvYo').textContent;
+ $('nvEdOk').onclick=async()=>{const v=$('nvEdT').value.trim();if(!v)return;$('nvEdM').textContent='Guardando…';try{await guardarFrase('navidad',v);$('nvYo').textContent=v;$('nvAdm').innerHTML='<button id="nvEd">Editar mensaje final</button>'}catch(err){$('nvEdM').textContent='No se pudo guardar: '+(err.message||'inténtalo de nuevo')}}});
+$('nvPrev').onclick=()=>nvPaso(nvI-1);
+$('nvNext').onclick=()=>{if(nvI===NV.length-1){location.hash='inicio';return}nvPaso(nvI+1)};
+$('nvCerrar').onclick=()=>{location.hash='inicio'};
+$('nvEstrella').onclick=()=>{if(!nvStar||nvStar.state!=='quieta')return;$('nvDeseo').style.display='block';$('nvTxt').textContent='La estrella te escucha. Escribe tu deseo, o solo piénsalo con los ojos cerrados, y envíalo.';$('nvDeseoTxt').focus()};
+$('nvEnviar').onclick=()=>{if(!nvStar)return;nvStar.state='parte';nvStar.t1=performance.now();$('nvDeseo').style.display='none';$('nvEstrella').style.display='none';$('nvDeseoTxt').value='';
+ $('nvTxt').textContent='Tu deseo ya viaja entre las estrellas. Nadie más lo sabrá: es solo tuyo y del cielo.';$('nvYo').textContent='Que se cumpla. Y si necesita ayuda logística, ya sabes a quién llamar.'};
+function nvLoop(now){
+ if(!$('navidad').classList.contains('on'))return;
+ const k=.045;for(const q of ['b','l','z','ox','oy'])nvState[q]+=(nvTarget[q]-nvState[q])*k;
+ if(nvR){const {rd,sc,cam,sph}=nvR;sph.rotation.set(nvState.b*Math.PI/180,-Math.PI/2-nvState.l*Math.PI/180+Math.sin(now/4000)*.01,0);cam.zoom=nvState.z;cam.position.x=-nvState.ox/nvState.z;cam.position.y=-nvState.oy/nvState.z;cam.updateProjectionMatrix();rd.render(sc,cam)}
+ const c=$('nvSky'),x=c.getContext('2d'),W=c.width,H=c.height,d=W/innerWidth;x.clearRect(0,0,W,H);
+ for(const f of nvFlakes){f.y+=f.v;if(f.y>1)f.y=0;const fx=(f.x+Math.sin(now/3000+f.w)*.01)*W;x.fillStyle=`rgba(255,245,225,${.35+.35*Math.sin(now/700+f.w)})`;x.beginPath();x.arc(fx,f.y*H,f.r*d,0,7);x.fill()}
+ if(nvStar){let px,py;
+  if(nvStar.state==='llega'){const t=Math.min(1,(now-nvStar.t0)/3200),e=1-Math.pow(1-t,4);px=nvStar.x0+(nvStar.x1-nvStar.x0)*e;py=nvStar.y0+(nvStar.y1-nvStar.y0)*e;
+   if(t<1&&Math.random()<.9)for(let i=0;i<3;i++)nvParts.push({x:px,y:py,vx:-(.002+Math.random()*.002)*(1-e),vy:-(.0008+Math.random()*.001)*(1-e),l:1});
+   if(t>=1){nvStar.state='quieta';const b=$('nvEstrella');b.style.left=(px*100)+'%';b.style.top=(py*100)+'%';b.style.display='block';$('nvTxt').textContent='Se detuvo. Tócala y pide tu deseo.'}}
+  else if(nvStar.state==='quieta'){px=nvStar.x1;py=nvStar.y1}
+  else{const t=Math.min(1,(now-nvStar.t1)/1600),e=t*t;px=nvStar.x1+e*.8;py=nvStar.y1-e*.6;for(let i=0;i<5;i++)nvParts.push({x:px,y:py,vx:-(Math.random()*.004),vy:(Math.random()*.003),l:1,g:1});if(t>=1)nvStar=null}
+  if(nvStar){const pul=nvStar.state==='quieta'?1+.25*Math.sin(now/300):1,R=(10+8*pul)*d,X=px*W,Y=py*H;
+   const g=x.createRadialGradient(X,Y,0,X,Y,R*5);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.12,'rgba(255,240,200,.95)');g.addColorStop(.4,'rgba(255,200,120,.35)');g.addColorStop(1,'rgba(255,180,90,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,R*5,0,7);x.fill();
+   x.strokeStyle=`rgba(255,240,210,${.5*pul})`;x.lineWidth=1.2*d;x.beginPath();x.moveTo(X-R*3*pul,Y);x.lineTo(X+R*3*pul,Y);x.moveTo(X,Y-R*3*pul);x.lineTo(X,Y+R*3*pul);x.stroke()}}
+ x.globalCompositeOperation='lighter';
+ for(let i=nvParts.length-1;i>=0;i--){const q=nvParts[i];q.x+=q.vx;q.y+=q.vy;q.l-=.012;if(q.l<=0){nvParts.splice(i,1);continue}x.fillStyle=q.g?`rgba(255,220,150,${q.l*.6})`:`rgba(255,235,200,${q.l*.35})`;x.beginPath();x.arc(q.x*W,q.y*H,(1+q.l*2.5)*d,0,7);x.fill()}
+ x.globalCompositeOperation='source-over';
+ nvAnim=requestAnimationFrame(nvLoop);
+}
+function abrirNavidad(){
+ const nv=$('navidad');nvSkySize();
+ if(!nvInit()){setTimeout(()=>{if(nv.classList.contains('on')&&nvInit())nvState={...nvTarget}},1500)}
+ nv.classList.add('on');nvPaso(0);nvState={b:0,l:0,z:.15,ox:0,oy:.48};cancelAnimationFrame(nvAnim);nvAnim=requestAnimationFrame(nvLoop);$('nvNext').focus({preventScroll:true});
+}
+addEventListener('resize',()=>{if($('navidad').classList.contains('on'))nvSkySize()});
+addEventListener('keydown',e=>{if(!$('navidad').classList.contains('on')||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')$('nvNext').click();if(e.key==='ArrowLeft'&&nvI>0)nvPaso(nvI-1);if(e.key==='Escape')location.hash='inicio'});
+
+/* ---------- Regalos de observación ---------- */
+const REG=[{"id": "reg1", "fecha": "2026-12-24", "n": "Tu cielo visible", "k": "Informe de observación · 24 de diciembre", "forma": [[18, 30], [30, 18], [46, 22], [54, 36], [48, 50], [34, 52], [30, 40], [40, 34]], "t": "Objeto observado: tú.\n\nHallazgo 1: una nebulosa de crespos. Los astrónomos dicen que en las nebulosas nacen las estrellas; viendo tu pelo, empiezo a entender por qué.\n\nHallazgo 2: dos estrellas color miel, dulces y con un brillo que no aparece en ningún catálogo. Recomendación técnica: no mirarlas fijamente mucho tiempo, causan distracciones graves.\n\nHallazgo 3, solo por esta noche: un cielo negro de gala. Según mis cálculos, la superluna salió a competir… y perdió."}, {"id": "reg2", "fecha": "2026-12-31", "n": "Tus fenómenos", "k": "Informe de observación · 31 de diciembre", "forma": [[40, 40], [40, 14], [58, 22], [66, 40], [58, 58], [40, 66], [22, 58], [14, 40], [22, 22]], "t": "Fenómeno detectado: una persona capaz de mantener en órbita a toda una galaxia de niños pequeños al mismo tiempo. La NASA todavía no entiende cómo lo hace.\n\nFuente de energía: comparable a la del Sol. Se enciende especialmente cuando enseña.\n\nCambios de fase: observados. Ninguno le quita brillo; solo cambia la forma en que se ve, como la Luna.\n\nConclusión del año: este caso merece mucha más investigación de campo en el próximo."}, {"id": "reg3", "fecha": "2027-01-06", "n": "Tu universo en expansión", "k": "Informe de observación · Día de Reyes", "forma": [[16, 56], [64, 56], [56, 66], [24, 66], [16, 56], [40, 56], [40, 14], [60, 48], [40, 48]], "t": "Nueva misión en preparación. Destino: Cartagena. Coordenadas: 10° norte, frente al mar Caribe.\n\nObjetivos de la misión:\n— Comprobar cómo se ve el cielo cuando huele a mar.\n— Verificar si unos ojos color miel cambian de tono con un atardecer del Caribe.\n— Averiguar qué otros destinos hay en tu lista, porque el universo de alguien que ama viajar siempre está en expansión.\n\nEstado actual: fase de exploración. Y la verdad, me está gustando mucho."}];
+const MESES_L=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const regAbre=g=>{const [y,m,d]=g.fecha.split('-').map(Number);return new Date(y,m-1,d)};
+const regAbierto=g=>new Date()>=regAbre(g)||!$('pEdit').hidden;
+const regSvg=(g,anim)=>{const P=g.forma;let L='';for(let i=1;i<P.length;i++)L+=`<line x1="${P[i-1][0]}" y1="${P[i-1][1]}" x2="${P[i][0]}" y2="${P[i][1]}"${anim?` style="animation-delay:${(i*.25).toFixed(2)}s"`:''}/>`;
+ return L+P.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="1.3"${anim?` style="animation-delay:${(i*.25).toFixed(2)}s"`:''}/>`).join('')};
+function pintaRegalos(){
+ $('rgrid').innerHTML=REG.map((g,i)=>{const ab=regAbierto(g),f=regAbre(g),dias=Math.ceil((f-new Date())/864e5);
+  return `<button class="rg${ab?' abierto':''}" data-i="${i}" ${ab?'':'aria-disabled="true"'}><svg viewBox="0 0 80 56" aria-hidden="true"><g transform="translate(4 -6) scale(.9)">${regSvg(g,false)}</g></svg><b>${ab?g.n:'Constelación apagada'}</b><small>${ab?'Toca para leer el informe':`Se enciende el ${f.getDate()} de ${MESES_L[f.getMonth()]}${dias>0?` · faltan ${dias} día${dias>1?'s':''}`:''}`}</small></button>`}).join('');
+}
+pintaRegalos();setInterval(pintaRegalos,3600000);
+let regActual=null;
+$('rgrid').addEventListener('click',e=>{const b=e.target.closest('.rg');if(!b)return;const g=REG[+b.dataset.i];if(!regAbierto(g))return;regActual=g;
+ $('rSvg').innerHTML=regSvg(g,true);$('rK').textContent=g.k;$('rN').textContent=g.n;$('rT').textContent=FRASES[g.id]||g.t;
+ const adm=!$('pEdit').hidden;$('rAdm').hidden=!adm;if(adm)$('rAdm').innerHTML='<button id="rEd">Editar texto</button>'+(new Date()<regAbre(g)?' <small style="color:var(--dim)">Solo tú la ves abierta: para ella se enciende en su fecha.</small>':'');
+ $('dReg').showModal()});
+$('rCerrar').onclick=()=>$('dReg').close();
+$('dReg').addEventListener('click',async e=>{if(e.target.id==='rEd'){$('rAdm').innerHTML='<textarea id="rEdT" maxlength="2000" style="width:100%;min-height:180px;font:16px Outfit;background:#0f1330;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px" aria-label="Texto del regalo"></textarea><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="pri" id="rEdOk">Guardar</button></div><p class="msg" id="rEdM"></p>';$('rEdT').value=$('rT').textContent}
+ if(e.target.id==='rEdOk'){const v=$('rEdT').value.trim();if(!v)return;$('rEdM').textContent='Guardando…';try{await guardarFrase(regActual.id,v);$('rT').textContent=v;$('rAdm').innerHTML='<button id="rEd">Editar texto</button>'}catch(err){$('rEdM').textContent='No se pudo guardar: '+(err.message||'inténtalo de nuevo')}}});
+new MutationObserver(()=>pintaRegalos()).observe($('pEdit'),{attributes:true,attributeFilter:['hidden']});
 
 /* ---------- Galería ---------- */
 const GAL=[
